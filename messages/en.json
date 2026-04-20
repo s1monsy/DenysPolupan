@@ -1,1 +1,47 @@
-{ "hello": "Hello" }
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "role": "Frontend Developer",
+    "description": "I build modern web interfaces with attention to detail",
+    "cta_projects": "My projects",
+    "cta_contact": "Contact me"
+  },
+  "about": {
+    "title": "About me",
+    "description": "I'm a Frontend Developer passionate about building clean and beautiful interfaces. Always learning and keeping up with new technologies."
+  },
+  "skills": {
+    "title": "Skills",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Tools",
+      "other": "Other"
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "github": "GitHub",
+    "live": "Live demo",
+    "featured": "Featured"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Have a question or proposal? Write to me!",
+    "email_label": "Email"
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  }
+}

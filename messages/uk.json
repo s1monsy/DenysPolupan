@@ -1,1 +1,47 @@
-{ "hello": "Привіт" }
+{
+  "nav": {
+    "about": "Про мене",
+    "skills": "Навички",
+    "projects": "Проєкти",
+    "contact": "Контакти"
+  },
+  "hero": {
+    "greeting": "Привіт, я",
+    "role": "Frontend Developer",
+    "description": "Створюю сучасні веб-інтерфейси з увагою до деталей",
+    "cta_projects": "Мої проєкти",
+    "cta_contact": "Зв'язатися"
+  },
+  "about": {
+    "title": "Про мене",
+    "description": "Я Frontend Developer, захоплений створенням зручних та красивих інтерфейсів. Постійно навчаюся та слідкую за новими технологіями."
+  },
+  "skills": {
+    "title": "Навички",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Інструменти",
+      "other": "Інше"
+    },
+    "levels": {
+      "beginner": "Початківець",
+      "intermediate": "Середній",
+      "advanced": "Просунутий"
+    }
+  },
+  "projects": {
+    "title": "Проєкти",
+    "github": "GitHub",
+    "live": "Демо",
+    "featured": "Обраний"
+  },
+  "contact": {
+    "title": "Контакти",
+    "description": "Маєш питання або пропозицію? Напиши мені!",
+    "email_label": "Email"
+  },
+  "footer": {
+    "rights": "Всі права захищені"
+  }
+}

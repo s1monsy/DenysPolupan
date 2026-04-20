@@ -1,1 +1,47 @@
-{ "hello": "Cześć" }
+{
+  "nav": {
+    "about": "O mnie",
+    "skills": "Umiejętności",
+    "projects": "Projekty",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "greeting": "Cześć, jestem",
+    "role": "Frontend Developer",
+    "description": "Tworzę nowoczesne interfejsy webowe z dbałością o szczegóły",
+    "cta_projects": "Moje projekty",
+    "cta_contact": "Skontaktuj się"
+  },
+  "about": {
+    "title": "O mnie",
+    "description": "Jestem Frontend Developerem zafascynowanym tworzeniem wygodnych i pięknych interfejsów. Ciągle się uczę i śledzę nowe technologie."
+  },
+  "skills": {
+    "title": "Umiejętności",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Narzędzia",
+      "other": "Inne"
+    },
+    "levels": {
+      "beginner": "Początkujący",
+      "intermediate": "Średniozaawansowany",
+      "advanced": "Zaawansowany"
+    }
+  },
+  "projects": {
+    "title": "Projekty",
+    "github": "GitHub",
+    "live": "Demo",
+    "featured": "Wyróżniony"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Masz pytanie lub propozycję? Napisz do mnie!",
+    "email_label": "Email"
+  },
+  "footer": {
+    "rights": "Wszelkie prawa zastrzeżone"
+  }
+}
