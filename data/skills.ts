@@ -1,4 +1,4 @@
-import { Skill } from "@/lib/types";
+import type { Skill } from "@/lib/types/skill";
 
 export const skills: Skill[] = [
   { name: "HTML", category: "frontend", level: "advanced" },

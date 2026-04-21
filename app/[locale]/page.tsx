@@ -1,7 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { HeroSection } from "@/components/sections/HeroSection";
 
 export default async function Page() {
-  const t = await getTranslations();
-
-  return <h1>{t("hello")}</h1>;
+  return (
+    <main>
+      <HeroSection />
+    </main>
+  );
 }

@@ -1,4 +1,4 @@
-import { SiteConfig } from "@/lib/types";
+import type { SiteConfig } from "@/lib/types/site";
 
 export const siteConfig: SiteConfig = {
   name: "Денис Полупан",
@@ -13,7 +13,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       label: "LinkedIn",
-      url: "https://linkedin.com/in/your-profile",
+      url: "https://www.linkedin.com/in/denyspolupan/",
       icon: "linkedin",
     },
     {
