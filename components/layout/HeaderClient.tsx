@@ -29,15 +29,15 @@ export function HeaderClient() {
         scrolled ? "bg-bg/90 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
-      <nav className="container flex items-center justify-center gap-16 h-nav">
-        <ul className="flex gap-6 list-none">
+      <nav className="container flex items-center justify-center h-[--spacing-nav]">
+        <ul className="flex flex-1 gap-8 list-none w-[400px] justify-center">
           {navLinks.map((link) => (
-            <li key={link.key}>
+            <li className="hover:text-accent" key={link.key}>
               <a href={link.href}>{t(link.key)}</a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-5">
           <ThemeToggle />
           <LangSelect />
         </div>

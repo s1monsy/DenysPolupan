@@ -7,14 +7,14 @@ export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center">
       {/* background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-bg to-bg-subtle" />
+      <div className="absolute inset-0 bg-gradient-to-br from-bg to-bg2" />
 
-      <div className="container relative pt-nav">
-        <p className="text-text-muted text-lg mb-2">
+      <div className="container relative pt-[--spacing-nav]">
+        <p className="text-fg-muted text-lg mb-2">
           {t("greeting")}
         </p>
 
-        <h1 className="font-display text-4xl font-bold text-text mb-3">
+        <h1 className="font-display text-4xl font-bold text-fg mb-3">
           {siteConfig.name}
         </h1>
 
@@ -22,20 +22,20 @@ export function HeroSection() {
           {t("role")}
         </h2>
 
-        <p className="text-text-muted text-lg max-w-prose mb-10">
+        <p className="text-fg-muted text-lg max-w-prose mb-10">
           {t("description")}
         </p>
 
         <div className="flex gap-4">
           <a
             href="#projects"
-            className="px-6 py-3 rounded-md bg-accent text-white font-medium hover:bg-accent-hover transition-colors duration-base"
+            className="px-6 py-3 rounded-md bg-accent text-white font-medium hover:opacity-90 transition-colors duration-[--duration-base]"
           >
             {t("cta_projects")}
           </a>
           <a
             href="#contact"
-            className="px-6 py-3 rounded-md border border-border text-text font-medium hover:border-accent hover:text-accent transition-colors duration-base"
+            className="px-6 py-3 rounded-md border border-border text-fg font-medium hover:border-accent hover:text-accent transition-colors duration-[--duration-base]"
           >
             {t("cta_contact")}
           </a>
