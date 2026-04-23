@@ -36,7 +36,7 @@ export default async function Layout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${dmSans.variable} ${cormorantGaramond.variable}`}>
+      <body className={`${dmSans.variable} ${cormorantGaramond.variable} flex flex-col min-h-screen`}>
         {/* !Пофіксити цей скріпт бо це поки що костиль   */}
         <script
           dangerouslySetInnerHTML={{
@@ -45,7 +45,7 @@ export default async function Layout({ children, params }: Props) {
         />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
-          <main className="container">{children}</main>
+          <main className="container flex-1">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>
