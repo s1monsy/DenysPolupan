@@ -64,9 +64,9 @@
 
   --spacing-nav: 64px;
 
-  --radius-sm:   6px;
-  --radius-md:   8px;
-  --radius-lg:   12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-pill: 100px;
 
   --duration-base: 250ms;
@@ -212,5 +212,10 @@
     padding: 5px 10px 5px 10px;
     font-size: 13px;
     line-height: 17px;
+  }
+
+  .fog-blob {
+    width: 400px;
+    height: 400px;
   }
 }

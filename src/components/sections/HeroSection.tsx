@@ -1,13 +1,16 @@
 import { useTranslations } from "next-intl";
 import { siteConfig } from "@/config/site.config";
+import { GridBackground } from "@/components/ui/GridBackground";
 
 export function HeroSection() {
   const t = useTranslations("hero");
 
   return (
     <section className="relative min-h-screen flex items-center">
-      {/* background */}
-      <div className="absolute inset-0 bg-bg from-bg to-bg2" />
+      <div className="absolute inset-0 bg-bg" />
+      <GridBackground />
+
+      <div className="fog-blob absolute -top-[150px] -right-[125px] bg-accent/30 rounded-pill blur-3xl pointer-events-none" />
 
       <div className="container relative pt-[--spacing-nav]">
         <p className="text-fg-muted text-lg mb-2">{t("greeting")}</p>

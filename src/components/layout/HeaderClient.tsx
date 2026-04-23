@@ -15,18 +15,25 @@ const navLinks: NavLink[] = [
 
 export function HeaderClient() {
   const t = useTranslations("nav");
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    let lastY = window.scrollY;
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setHidden(y > lastY && y > 50);
+      lastY = y;
+    };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-border transition-all duration-300 ${
-        scrolled ? "bg-bg shadow-sm" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <nav className="container flex items-center py-5">
