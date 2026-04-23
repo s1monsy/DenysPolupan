@@ -1,70 +1,108 @@
-/* globals.css */
 @import "tailwindcss";
 
-@theme {
-  /* Colors */
-  --color-bg:           oklch(98% 0.008 85);
-  --color-bg2:          oklch(96% 0.006 85);
-  --color-fg:           oklch(18% 0.01 260);
-  --color-fg-muted:     oklch(50% 0.01 260);
-  --color-accent:       oklch(58% 0.15 65);
-  --color-accent-light: oklch(95% 0.06 65);
-  --color-border:       oklch(88% 0.008 85);
+/* ── Design Tokens ───────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg: oklch(98% 0.008 85);
+  --bg2: oklch(96% 0.006 85);
 
-  /* Fonts */
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body:    "DM Sans", system-ui, sans-serif;
+  /* Foreground */
+  --fg: oklch(18% 0.01 260);
+  --fg-muted: oklch(50% 0.01 260);
+
+  /* Borders & dividers */
+  --border: oklch(88% 0.008 85);
+
+  /* Accent — Warm Amber (default) */
+  --accent: oklch(58% 0.15 65);
+  --accent-light: oklch(95% 0.06 65);
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+  --space-2xl: 100px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+  --transition-slow: 0.7s ease;
 
   /* Layout */
-  --spacing-nav:  64px;
-  --width-site:   1100px;
-  --space-6:      1.5rem;
-  --space-24:     6rem;
+  --max-width: 1100px;
+  --gutter: 32px;
+}
 
-  /* Duration */
+/* ── Dark Theme ──────────────────────────────────────────── */
+:root.dark {
+  --bg: oklch(14% 0.008 260);
+  --bg2: oklch(17% 0.008 260);
+  --fg: oklch(92% 0.006 85);
+  --fg-muted: oklch(58% 0.01 260);
+  --border: oklch(25% 0.01 260);
+}
+
+/* ── Accent Variants ─────────────────────────────────────── */
+.accent-amber {
+  --accent: oklch(58% 0.15 65);
+  --accent-light: oklch(95% 0.06 65);
+}
+
+/* ── Tailwind Theme Mapping ──────────────────────────────── */
+@theme {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-border: var(--border);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --spacing-nav: 64px;
+
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 100px;
+
   --duration-base: 250ms;
   --duration-slow: 400ms;
 
-  /* Keyframes */
-  --animate-fade-slide: fadeSlide 0.7s ease forwards;
-  --animate-reveal:     reveal 0.7s ease forwards;
-
   @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: none; }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: none; }
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
+
+  --animate-fade-slide: fadeSlide 0.7s ease forwards;
+  --animate-reveal: reveal 0.7s ease forwards;
 }
 
-/* Dark mode */
+/* ── Dark Mode Variant ───────────────────────────────────── */
 @variant dark (&:where(.dark, .dark *));
 
-.dark {
-  --color-bg:       oklch(14% 0.008 260);
-  --color-bg2:      oklch(17% 0.008 260);
-  --color-fg:       oklch(92% 0.006 85);
-  --color-fg-muted: oklch(58% 0.01 260);
-  --color-border:   oklch(25% 0.01 260);
-}
-
+/* ── Base Reset ──────────────────────────────────────────── */
 @layer base {
-  ::selection {
-    background: var(--color-accent-light);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    @apply bg-bg text-fg font-body text-base leading-relaxed antialiased overflow-x-hidden;
-  }
-
   *,
   *::before,
   *::after {
@@ -73,7 +111,30 @@
     padding: 0;
   }
 
-  img, video {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition:
+      background var(--transition-slow),
+      color var(--transition-slow);
+  }
+
+  ::selection {
+    background: var(--accent-light);
+  }
+
+  img,
+  video {
     max-width: 100%;
     display: block;
   }
@@ -89,28 +150,67 @@
     background: none;
     font-family: inherit;
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
 }
 
+/* ── Utilities ───────────────────────────────────────────── */
 @layer utilities {
   .container {
     width: 100%;
-    max-width: var(--width-site);
+    max-width: var(--max-width);
     margin-inline: auto;
-    padding-inline: var(--space-6);
+    padding-inline: var(--gutter);
   }
 
   .section {
-    padding-block: var(--space-24);
+    padding-block: var(--space-2xl);
+  }
+
+  /* Fluid hero heading: 52px → 92px */
+  .text-hero {
+    font-size: clamp(52px, 7vw, 92px);
+  }
+
+  /* Fluid section heading: 36px → 54px */
+  .text-section {
+    font-size: clamp(36px, 4vw, 54px);
   }
 
   .reveal {
-    @apply opacity-0 translate-y-7 transition-[opacity,transform] duration-700 ease-in-out;
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity var(--transition-slow),
+      transform var(--transition-slow);
   }
   .reveal.visible {
-    @apply opacity-100 translate-y-0;
+    opacity: 1;
+    transform: none;
   }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.35s; }
-  .reveal-delay-4 { transition-delay: 0.5s; }
+  .reveal-delay-1 {
+    transition-delay: 0.1s;
+  }
+  .reveal-delay-2 {
+    transition-delay: 0.2s;
+  }
+  .reveal-delay-3 {
+    transition-delay: 0.35s;
+  }
+  .reveal-delay-4 {
+    transition-delay: 0.5s;
+  }
+
+  .btn-lang {
+    padding: 5px 10px 5px 10px;
+    font-size: 13px;
+    line-height: 17px;
+  }
 }

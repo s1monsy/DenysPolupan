@@ -7,24 +7,16 @@ export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center">
       {/* background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-bg to-bg2" />
+      <div className="absolute inset-0 bg-bg from-bg to-bg2" />
 
       <div className="container relative pt-[--spacing-nav]">
-        <p className="text-fg-muted text-lg mb-2">
-          {t("greeting")}
-        </p>
+        <p className="text-fg-muted text-lg mb-2">{t("greeting")}</p>
 
-        <h1 className="font-display text-4xl font-bold text-fg mb-3">
-          {siteConfig.name}
-        </h1>
+        <h1 className="font-display text-4xl font-bold text-fg mb-3">{siteConfig.name}</h1>
 
-        <h2 className="text-2xl font-medium text-accent mb-6">
-          {t("role")}
-        </h2>
+        <h2 className="text-2xl font-medium text-accent mb-6">{t("role")}</h2>
 
-        <p className="text-fg-muted text-lg max-w-prose mb-10">
-          {t("description")}
-        </p>
+        <p className="text-fg-muted text-lg max-w-prose mb-10">{t("description")}</p>
 
         <div className="flex gap-4">
           <a

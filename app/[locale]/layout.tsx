@@ -37,6 +37,12 @@ export default async function Layout({ children, params }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${dmSans.variable} ${cormorantGaramond.variable}`}>
+        {/* !Пофіксити цей скріпт бо це поки що костиль   */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')`,
+          }}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
           <main className="container">{children}</main>

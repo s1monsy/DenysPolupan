@@ -25,19 +25,19 @@ export function HeaderClient() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-bg/90 backdrop-blur-md shadow-sm" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-border transition-all duration-300 ${
+        scrolled ? "bg-bg shadow-sm" : "bg-transparent"
       }`}
     >
-      <nav className="container flex items-center justify-center h-[--spacing-nav]">
-        <ul className="flex flex-1 gap-8 list-none w-[400px] justify-center">
+      <nav className="container flex items-center py-5">
+        <ul className="flex flex-1 text-[14px] gap-8 list-none w-[400px] justify-center">
           {navLinks.map((link) => (
             <li className="hover:text-accent" key={link.key}>
               <a href={link.href}>{t(link.key)}</a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
           <LangSelect />
         </div>

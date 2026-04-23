@@ -9,12 +9,15 @@ export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    const saved = localStorage.getItem("theme") === "dark";
+    document.documentElement.classList.toggle("dark", saved);
+    setIsDark(saved);
   }, []);
 
   const toggle = () => {
     const next = !isDark;
     document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
     setIsDark(next);
   };
 
@@ -22,7 +25,7 @@ export function ThemeToggle() {
     <button
       aria-label="Toggle theme"
       onClick={toggle}
-      className="flex items-center justify-center w-8 h-8 rounded-lg border border-border text-fg-muted hover:text-fg hover:border-accent transition-colors duration-[--duration-base]"
+      className="flex items-center justify-center w-8 h-8 rounded-sm border border-border text-fg-muted hover:text-fg hover:border-accent transition-colors duration-[--duration-base]"
     >
       {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
