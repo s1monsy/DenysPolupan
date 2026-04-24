@@ -6,10 +6,9 @@
     "contact": "Контакти"
   },
   "hero": {
-    "greeting": "Привіт, я",
     "role": "Frontend Developer",
-    "description": "I build thoughtful digital experiences — fast, accessible, and elegant.",
-    "cta_projects": "Мої проєкти",
+    "tagline": "Я створюю продумані цифрові досвіди — швидкі, доступні та елегантні.",
+    "cta_projects": "Переглянути проєкти",
     "cta_contact": "Зв'язатися"
   },
   "about": {

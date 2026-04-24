@@ -45,7 +45,7 @@ portfolio/
 ├── public/
 │ ├── images/
 │ └── icons/
-└── middleware.ts
+└── proxy.ts          # Next.js 16 замінив middleware.ts на proxy.ts
 
 ## Code Rules
 

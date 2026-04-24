@@ -6,10 +6,9 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "greeting": "Cześć, jestem",
     "role": "Frontend Developer",
-    "description": "I build thoughtful digital experiences — fast, accessible, and elegant.",
-    "cta_projects": "Moje projekty",
+    "tagline": "Tworzę przemyślane cyfrowe doświadczenia — szybkie, dostępne i eleganckie.",
+    "cta_projects": "Zobacz projekty",
     "cta_contact": "Skontaktuj się"
   },
   "about": {

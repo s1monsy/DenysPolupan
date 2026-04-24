@@ -6,11 +6,10 @@
     "contact": "Contact"
   },
   "hero": {
-    "greeting": "Hi, I'm",
     "role": "Frontend Developer",
-    "description": "I build thoughtful digital experiences — fast, accessible, and elegant.",
-    "cta_projects": "My projects",
-    "cta_contact": "Contact me"
+    "tagline": "I build thoughtful digital experiences — fast, accessible, and quietly elegant.",
+    "cta_projects": "View Projects",
+    "cta_contact": "Get in Touch"
   },
   "about": {
     "title": "About me",
