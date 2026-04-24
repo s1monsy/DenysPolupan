@@ -12,16 +12,16 @@ export function HeroSection() {
       <div className="fog-blob absolute -top-[150px] -right-[125px] bg-accent/30 rounded-pill blur-3xl pointer-events-none" />
       <div className="container relative z-10 flex flex-col gap-9">
         <div className="flex flex-col gap-5">
-          <span className="relative font-medium pl-10 text-accent before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-[30px] before:h-px before:bg-accent">
+          <h2 className="relative leading-5 font-body font-medium pl-10  text-accent before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-[30px] before:h-px before:bg-accent">
             {t("role")}
-          </span>
-          <p className="text-8xl font-light">{t("tagline")}</p>
+          </h2>
+          <h1 className="text-8xl leading-24 font-light">{t("tagline")}</h1>
         </div>
         <div className="flex items-center gap-3.5">
-          <button className="bg-accent text-white rounded-sm pt-4 pb-4 pl-5 pr-5 flex items-center font-medium text-[14px] gap-[5px] transition-transform duration-base hover:-translate-y-1">
+          <button className="leading-5 bg-accent text-white rounded-sm pt-4 pb-4 pl-5 pr-5 flex items-center font-medium text-[14px] gap-[5px] transition-transform duration-base hover:-translate-y-1">
             {t("cta_projects")} <ArrowIcon size={16} />
           </button>
-          <button className=" border border-border rounded-sm pt-4 pb-4 pl-5 pr-5 hover:border-accent hover:text-accent">
+          <button className="leading-5 border border-border rounded-sm pt-4 pb-4 pl-5 pr-5 hover:border-accent hover:text-accent">
             {t("cta_contact")}
           </button>
         </div>

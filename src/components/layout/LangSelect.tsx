@@ -5,11 +5,13 @@ import { useLocale } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { ChevronIcon } from "@/components/ui/ChevronIcon";
 
-const locales = [
-  { code: "ua", label: "Ukraine" },
-  { code: "en", label: "English" },
-  { code: "pl", label: "Poland" },
-];
+const locales = ["ua", "en", "pl"] as const;
+
+const labels: Record<string, Record<string, string>> = {
+  ua: { ua: "Українська", en: "Англійська", pl: "Польська" },
+  en: { ua: "Ukrainian", en: "English", pl: "Polish" },
+  pl: { ua: "Ukraiński", en: "Angielski", pl: "Polski" },
+};
 
 export function LangSelect() {
   const [open, setOpen] = useState(false);
@@ -39,23 +41,23 @@ export function LangSelect() {
         onClick={() => setOpen(!open)}
         className="btn-lang flex items-center gap-10 rounded-sm border border-border text-fg-muted hover:text-fg hover:border-accent transition-colors duration-[--duration-base]"
       >
-        {locales.find((l) => l.code === currentLocale)?.label ?? currentLocale.toUpperCase()}
+        {labels[currentLocale]?.[currentLocale] ?? currentLocale}
         <ChevronIcon open={open} />
       </button>
 
       {open && (
         <ul className="absolute top-full left-1/2 -translate-x-1/2 mt-2 py-1 rounded-sm bg-bg border border-border shadow-sm min-w-[4rem]">
-          {locales.map((locale) => (
-            <li key={locale.code} className="px-2 py-0.5">
+          {locales.map((code) => (
+            <li key={code} className="px-2 py-0.5">
               <button
-                onClick={() => handleSelect(locale.code)}
-                className={`w-full px-3 py-1.5 rounded-sm text-[13px] font-medium uppercase tracking-wider  transition-colors duration-200 cursor-pointer ${
-                  locale.code === currentLocale
-                    ? "text-accent border-accent"
-                    : "bg-transparent text-neutral-400 border-neutral-200  hover:text-amber-500"
+                onClick={() => handleSelect(code)}
+                className={`w-full px-3 py-1.5 rounded-sm text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
+                  code === currentLocale
+                    ? "text-accent"
+                    : "bg-transparent text-neutral-400 hover:text-amber-500"
                 }`}
               >
-                {locale.label}
+                {labels[currentLocale]?.[code] ?? code}
               </button>
             </li>
           ))}

@@ -13,7 +13,11 @@
   },
   "about": {
     "title": "O mnie",
-    "description": "Jestem Frontend Developerem zafascynowanym tworzeniem wygodnych i pięknych interfejsów. Ciągle się uczę i śledzę nowe technologie."
+    "p1": "Cześć, jestem Denys — frontend developer z rocznym doświadczeniem. Buduję nowoczesne aplikacje webowe w React, Next.js i TypeScript. Zależy mi na czystym kodzie i interfejsach, które po prostu działają.",
+    "p2": "Moim celem jest ciągły rozwój: udział w ciekawych projektach, nauka nowych technologii i stawanie się lepszym developerem z każdym krokiem.",
+    "stat_experience": "Rok doświadczenia",
+    "stat_projects": "Projektów",
+    "stat_repos": "Repozytoria open source"
   },
   "skills": {
     "title": "Umiejętności",
@@ -36,9 +40,10 @@
     "featured": "Wyróżniony"
   },
   "contact": {
-    "title": "Kontakt",
-    "description": "Masz pytanie lub propozycję? Napisz do mnie!",
-    "email_label": "Email"
+    "title": "Porozmawiajmy",
+    "description": "Otwarty na freelance, pracę stałą i ciekawe współprace.",
+    "download_resume": "Zobacz moje CV",
+    "write_letter": "Napisz wiadomość"
   },
   "footer": {
     "rights": "Wszelkie prawa zastrzeżone"

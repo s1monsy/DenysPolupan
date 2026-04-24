@@ -13,7 +13,11 @@
   },
   "about": {
     "title": "About me",
-    "description": "I'm a Frontend Developer passionate about building clean and beautiful interfaces. Always learning and keeping up with new technologies."
+    "p1": "Hi, I'm Denys — a frontend developer with 1 year of experience. I build modern web apps with React, Next.js, and TypeScript. Clean code and interfaces that just work matter to me.",
+    "p2": "My goal is to keep growing: take part in interesting projects, learn new technologies, and become a better developer with every step.",
+    "stat_experience": "Year of experience",
+    "stat_projects": "Projects shipped",
+    "stat_repos": "Open source repos"
   },
   "skills": {
     "title": "Skills",
@@ -36,9 +40,10 @@
     "featured": "Featured"
   },
   "contact": {
-    "title": "Contact",
-    "description": "Have a question or proposal? Write to me!",
-    "email_label": "Email"
+    "title": "Let's talk",
+    "description": "Open to freelance, full-time roles, and interesting collaborations.",
+    "download_resume": "View my resume",
+    "write_letter": "Write a letter"
   },
   "footer": {
     "rights": "All rights reserved"

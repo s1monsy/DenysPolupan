@@ -1,0 +1,32 @@
+import { useTranslations } from "next-intl";
+import { Mail, FileText } from "lucide-react";
+
+export function ContactSection() {
+  const t = useTranslations("contact");
+
+  return (
+    <section id="contact" className="relative w-full">
+      <div className="absolute inset-0 bg-bg" />
+      <div className="container flex flex-col items-center text-center gap-7 relative z-10 section">
+        <h2 className="text-section font-light">{t("title")}</h2>
+        <p className="text-fg-muted">{t("description")}</p>
+        <div className="flex items-center gap-3.5">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-accent text-white rounded-sm pt-4 pb-4 pl-5 pr-5 flex items-center gap-[10px] font-medium text-[14px] transition-transform duration-base hover:-translate-y-1"
+          >
+            {t("download_resume")} <FileText size={16} />
+          </a>
+          <a
+            href="mailto:polupan2004denis@gmail.com"
+            className="border border-border rounded-sm pt-4 pb-4 pr-6 pl-6 flex items-center gap-[10px] hover:border-accent hover:text-accent"
+          >
+            {t("write_letter")} <Mail size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

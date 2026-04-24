@@ -32,11 +32,11 @@ export function HeaderClient() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        hidden ? "-translate-y-full" : "translate-y-0"
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
+        hidden ? "-translate-y-[calc(100%+16px)]" : "translate-y-0"
       }`}
     >
-      <nav className="container flex items-center py-5">
+      <nav className="flex items-center px-6 py-4 bg-bg/80 backdrop-blur-md border border-border rounded-full">
         <ul className="flex flex-1 text-[14px] gap-8 list-none w-[400px] justify-center">
           {navLinks.map((link) => (
             <li className="hover:text-accent" key={link.key}>
