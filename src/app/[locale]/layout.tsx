@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { RevealObserver } from "@/components/layout/RevealObserver";
 import "../globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -45,6 +46,7 @@ export default async function Layout({ children, params }: Props) {
           }}
         />
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <RevealObserver />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

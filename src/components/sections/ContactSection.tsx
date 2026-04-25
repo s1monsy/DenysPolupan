@@ -8,9 +8,9 @@ export function ContactSection() {
     <section id="contact" className="relative w-full">
       <div className="absolute inset-0 bg-bg" />
       <div className="container flex flex-col items-center text-center gap-7 relative z-10 section">
-        <h2 className="text-section font-light">{t("title")}</h2>
-        <p className="text-fg-muted">{t("description")}</p>
-        <div className="flex items-center gap-3.5">
+        <h2 className="reveal reveal-slow text-section font-light">{t("title")}</h2>
+        <p className="reveal reveal-fade reveal-delay-1 text-fg-muted">{t("description")}</p>
+        <div className="reveal reveal-delay-2 flex items-center gap-3.5">
           <a
             href="/resume.pdf"
             target="_blank"

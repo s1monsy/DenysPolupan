@@ -11,19 +11,19 @@ export function AboutSection() {
         <div className="grid grid-cols-2 gap-12 items-start">
           <div className="flex flex-col gap-7">
             <div>
-              <h2 className="leading-20 font-light text-6xl">{t("title")}</h2>
+              <h2 className="reveal leading-20 font-light text-6xl">{t("title")}</h2>
             </div>
             <div className="flex flex-col gap-4">
-              <p className="leading-5">{t("p1")}</p>
-              <p className="leading-5">{t("p2")}</p>
+              <p className="reveal reveal-delay-1 leading-5">{t("p1")}</p>
+              <p className="reveal reveal-delay-2 leading-5">{t("p2")}</p>
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="w-[475px] h-[600px] bg-accent/20 rounded-sm" />
+            <div className="reveal reveal-fade w-[475px] h-[600px] bg-accent/20 rounded-sm" />
             <dl className="flex justify-between gap-6">
-              <StatItem value="1+" label={t("stat_experience")} />
-              <StatItem value="5+" label={t("stat_projects")} />
-              <StatItem value="5" label={t("stat_repos")} />
+              <StatItem value="1+" label={t("stat_experience")} className="reveal reveal-delay-1" />
+              <StatItem value="5+" label={t("stat_projects")} className="reveal reveal-delay-2" />
+              <StatItem value="5" label={t("stat_repos")} className="reveal reveal-delay-3" />
             </dl>
           </div>
         </div>

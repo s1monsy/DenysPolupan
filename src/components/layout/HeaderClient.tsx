@@ -8,8 +8,8 @@ import { LangSelect } from "./LangSelect";
 
 const navLinks: NavLink[] = [
   { key: "about", href: "#about" },
-  { key: "projects", href: "#projects" },
   { key: "skills", href: "#skills" },
+  { key: "projects", href: "#projects" },
   { key: "contact", href: "#contact" },
 ];
 
