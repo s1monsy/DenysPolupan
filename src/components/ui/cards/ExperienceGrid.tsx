@@ -1,0 +1,42 @@
+"use client";
+
+import { useState } from "react";
+import type { Experience } from "@/lib/types/experience";
+import { ExperienceCard } from "./ExperienceCard";
+import { ShowMoreButton } from "@/components/ui/ShowMoreButton";
+
+const INITIAL_COUNT = 4;
+
+interface ExperienceGridProps {
+  experience: Experience[];
+  currentLabel: string;
+  showMoreLabel: string;
+  showLessLabel: string;
+}
+
+export function ExperienceGrid({ experience, currentLabel, showMoreLabel, showLessLabel }: ExperienceGridProps) {
+  const [expanded, setExpanded] = useState(false);
+
+  const visible = expanded ? experience : experience.slice(0, INITIAL_COUNT);
+  const hasMore = experience.length > INITIAL_COUNT;
+
+  return (
+    <div className="flex flex-col gap-[50px]">
+      <div className="grid grid-cols-2 gap-6">
+        {visible.map((item) => (
+          <ExperienceCard key={item.id} experience={item} currentLabel={currentLabel} />
+        ))}
+      </div>
+      {hasMore && (
+        <div className="flex justify-center">
+          <ShowMoreButton
+            expanded={expanded}
+            onToggle={() => setExpanded(!expanded)}
+            showMoreLabel={showMoreLabel}
+            showLessLabel={showLessLabel}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

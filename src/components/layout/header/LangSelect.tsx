@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/routing";
-import { ChevronIcon } from "@/components/ui/ChevronIcon";
+import { ChevronIcon } from "@/components/ui/icons";
 
 const locales = ["ua", "en", "pl"] as const;
 
@@ -51,10 +51,10 @@ export function LangSelect() {
             <li key={code} className="px-2 py-0.5">
               <button
                 onClick={() => handleSelect(code)}
-                className={`w-full px-3 py-1.5 rounded-sm text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
+                className={`w-full px-3 py-1.5 rounded-sm text-[13px] font-medium transition-colors duration-200 ${
                   code === currentLocale
                     ? "text-accent"
-                    : "bg-transparent text-neutral-400 hover:text-amber-500"
+                    : "bg-transparent text-fg-muted hover:text-accent"
                 }`}
               >
                 {labels[currentLocale]?.[code] ?? code}

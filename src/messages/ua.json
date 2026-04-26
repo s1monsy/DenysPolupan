@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Головна",
     "about": "Про мене",
     "skills": "Навички",
     "projects": "Проєкти",
@@ -20,7 +21,10 @@
     "stat_repos": "Open source репо"
   },
   "skills": {
-    "title": "Навички",
+    "title": "Навички та досвід",
+    "current": "Зараз",
+    "show_more": "Показати більше",
+    "show_less": "Показати менше",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -36,14 +40,32 @@
   "projects": {
     "title": "Проєкти",
     "github": "GitHub",
-    "live": "Демо",
-    "featured": "Обраний"
+    "live": "Переглянути",
+    "featured": "Обраний",
+    "show_more": "Показати більше",
+    "show_less": "Показати менше"
   },
   "contact": {
     "title": "Поговоримо",
     "description": "Відкритий до фрілансу, постійної роботи та цікавих співпраць.",
     "download_resume": "Переглянути резюме",
     "write_letter": "Написати листа"
+  },
+  "experience": {
+    "exp1": {
+      "title": "Асистент Frontend розробника",
+      "company": "Threedly (фрілансова співпраця)",
+      "type": "Фріланс",
+      "period": "Зараз",
+      "description": "Працюю асистентом frontend розробника над Threedly — комерційним продуктом, що готується до виходу на ринок. Реалізую повноцінні фічі, виправляю баги та беру участь у code review в реальному production-орієнтованому середовищі. Проєкт будується на React і TypeScript, що дає змогу щодня поглиблювати практичні навички в умовах справжньої командної розробки."
+    },
+    "exp2": {
+      "title": "Self-Directed Frontend Education",
+      "company": "Udemy / Фрілансер по Життю",
+      "type": "Learner",
+      "period": "2025",
+      "description": "Пройшов два флагманські курси від Jonas Schmedtmann на Udemy — «The Complete JavaScript Course 2025» та «The Ultimate React Course 2025» — обидва на 100%. Освоїв сучасний JS (ES6+, async/await, ООП), React екосистему (Hooks, Context, Redux Toolkit, React Query, Next.js 14), а також підходи до пошуку клієнтів і роботи на себе."
+    }
   },
   "footer": {
     "rights": "Всі права захищені"

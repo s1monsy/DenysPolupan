@@ -7,9 +7,10 @@ import { ThemeToggle } from "./ThemeToggle";
 import { LangSelect } from "./LangSelect";
 
 const navLinks: NavLink[] = [
+  { key: "home", href: "#" },
   { key: "about", href: "#about" },
-  { key: "skills", href: "#skills" },
   { key: "projects", href: "#projects" },
+  { key: "skills", href: "#skills" },
   { key: "contact", href: "#contact" },
 ];
 
@@ -37,7 +38,7 @@ export function HeaderClient() {
       }`}
     >
       <nav className="flex items-center px-6 py-4 bg-bg/80 backdrop-blur-md border border-border rounded-full">
-        <ul className="flex flex-1 text-[14px] gap-8 list-none w-[400px] justify-center">
+        <ul className="flex flex-1 text-[14px] gap-8 list-none w-[500px] justify-center">
           {navLinks.map((link) => (
             <li className="hover:text-accent" key={link.key}>
               <a href={link.href}>{t(link.key)}</a>

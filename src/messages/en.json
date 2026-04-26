@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Home",
     "about": "About",
     "skills": "Skills",
     "projects": "Projects",
@@ -20,7 +21,10 @@
     "stat_repos": "Open source repos"
   },
   "skills": {
-    "title": "Skills",
+    "title": "Skills & Experience",
+    "current": "Now",
+    "show_more": "Show more",
+    "show_less": "Show less",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -36,14 +40,32 @@
   "projects": {
     "title": "Projects",
     "github": "GitHub",
-    "live": "Live demo",
-    "featured": "Featured"
+    "live": "Live",
+    "featured": "Featured",
+    "show_more": "Show more",
+    "show_less": "Show less"
   },
   "contact": {
     "title": "Let's talk",
     "description": "Open to freelance, full-time roles, and interesting collaborations.",
     "download_resume": "View my resume",
     "write_letter": "Write a letter"
+  },
+  "experience": {
+    "exp1": {
+      "title": "Frontend Developer Assistant",
+      "company": "Threedly (freelance collaboration)",
+      "type": "Freelance",
+      "period": "Present",
+      "description": "Working as a frontend developer assistant on Threedly — a commercial product preparing for market launch. Implementing full features, fixing bugs, and participating in code reviews in a real production-oriented environment built on React and TypeScript."
+    },
+    "exp2": {
+      "title": "Self-Directed Frontend Education",
+      "company": "Udemy / Freelancer po Zhyttiu",
+      "type": "Learner",
+      "period": "2025",
+      "description": "Completed two flagship courses by Jonas Schmedtmann on Udemy — «The Complete JavaScript Course 2025» and «The Ultimate React Course 2025» — both at 100%. Mastered modern JS (ES6+, async/await, OOP) and the React ecosystem (Hooks, Context, Redux Toolkit, React Query, Next.js 14)."
+    }
   },
   "footer": {
     "rights": "All rights reserved"

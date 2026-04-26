@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-import { SunIcon } from "@/components/ui/SunIcon";
-import { MoonIcon } from "@/components/ui/MoonIcon";
+import { SunIcon, MoonIcon } from "@/components/ui/icons";
 
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);

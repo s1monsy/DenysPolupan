@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Strona główna",
     "about": "O mnie",
     "skills": "Umiejętności",
     "projects": "Projekty",
@@ -20,7 +21,10 @@
     "stat_repos": "Repozytoria open source"
   },
   "skills": {
-    "title": "Umiejętności",
+    "title": "Umiejętności i doświadczenie",
+    "current": "Teraz",
+    "show_more": "Pokaż więcej",
+    "show_less": "Pokaż mniej",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -36,14 +40,32 @@
   "projects": {
     "title": "Projekty",
     "github": "GitHub",
-    "live": "Demo",
-    "featured": "Wyróżniony"
+    "live": "Zobacz",
+    "featured": "Wyróżniony",
+    "show_more": "Pokaż więcej",
+    "show_less": "Pokaż mniej"
   },
   "contact": {
     "title": "Porozmawiajmy",
     "description": "Otwarty na freelance, pracę stałą i ciekawe współprace.",
     "download_resume": "Zobacz moje CV",
     "write_letter": "Napisz wiadomość"
+  },
+  "experience": {
+    "exp1": {
+      "title": "Asystent Frontend Developera",
+      "company": "Threedly (współpraca freelance)",
+      "type": "Freelance",
+      "period": "Teraz",
+      "description": "Pracuję jako asystent frontend developera przy Threedly — komercyjnym produkcie przygotowywanym do wejścia na rynek. Implementuję funkcje, naprawiam błędy i uczestniczę w code review w środowisku produkcyjnym opartym na React i TypeScript."
+    },
+    "exp2": {
+      "title": "Self-Directed Frontend Education",
+      "company": "Udemy / Freelancer po Zhyttiu",
+      "type": "Learner",
+      "period": "2025",
+      "description": "Ukończyłem dwa flagowe kursy Jonasa Schmedtmanna na Udemy — «The Complete JavaScript Course 2025» i «The Ultimate React Course 2025» — oba w 100%. Opanowałem nowoczesny JS (ES6+, async/await, OOP) i ekosystem React (Hooks, Context, Redux Toolkit, React Query, Next.js 14)."
+    }
   },
   "footer": {
     "rights": "Wszelkie prawa zastrzeżone"

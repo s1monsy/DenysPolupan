@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { GridBackground } from "@/components/ui/GridBackground";
-import { ArrowIcon } from "@/components/ui/ArrowIcon";
+import { ArrowIcon } from "@/components/ui/icons";
 
 export function HeroSection() {
   const t = useTranslations("hero");
@@ -18,12 +18,12 @@ export function HeroSection() {
           <h1 className="reveal reveal-delay-1 text-8xl leading-24 font-light">{t("tagline")}</h1>
         </div>
         <div className="reveal reveal-delay-2 flex items-center gap-3.5">
-          <button className="leading-5 bg-accent text-white rounded-sm pt-4 pb-4 pl-5 pr-5 flex items-center font-medium text-[14px] gap-[5px] transition-transform duration-base hover:-translate-y-1">
+          <a href="#projects" className="leading-5 bg-accent text-white rounded-sm pt-4 pb-4 pl-5 pr-5 flex items-center font-medium text-[14px] gap-[5px] transition-transform duration-base hover:-translate-y-1">
             {t("cta_projects")} <ArrowIcon size={16} />
-          </button>
-          <button className="leading-5 border border-border rounded-sm pt-4 pb-4 pl-5 pr-5 hover:border-accent hover:text-accent">
+          </a>
+          <a href="#contact" className="leading-5 border border-border rounded-sm pt-4 pb-4 pl-5 pr-5 hover:border-accent hover:text-accent">
             {t("cta_contact")}
-          </button>
+          </a>
         </div>
       </div>
     </section>
