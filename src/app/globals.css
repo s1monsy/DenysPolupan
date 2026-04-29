@@ -23,7 +23,7 @@
   --space-md: 16px;
   --space-lg: 32px;
   --space-xl: 64px;
-  --space-2xl: 100px;
+  --space-2xl: 60px;
 
   /* Transitions */
   --transition: 0.2s ease;
@@ -31,7 +31,17 @@
 
   /* Layout */
   --max-width: 1100px;
-  --gutter: 32px;
+  --gutter: 20px;
+
+  @media (min-width: 768px) {
+    --gutter: 40px;
+    --space-2xl: 80px;
+  }
+
+  @media (min-width: 1024px) {
+    --space-2xl: 100px;
+    --gutter: 32px;
+  }
 }
 
 /* ── Dark Theme ──────────────────────────────────────────── */
@@ -195,26 +205,33 @@
     padding-block: var(--space-2xl);
   }
 
-  /* Fluid hero heading: 52px → 92px */
+  /* Fluid hero heading: 36px → 92px */
   .text-hero {
-    font-size: clamp(52px, 7vw, 92px);
+    font-size: clamp(36px, 8vw, 92px);
   }
 
-  /* Fluid section heading: 36px → 54px */
+  /* Fluid section heading: 28px → 54px */
   .text-section {
-    font-size: clamp(36px, 4vw, 54px);
+    font-size: clamp(28px, 5vw, 54px);
   }
 
   .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity var(--transition-slow),
-      transform var(--transition-slow);
-  }
-  .reveal.visible {
     opacity: 1;
     transform: none;
+  }
+
+  @media (min-width: 1024px) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity var(--transition-slow),
+        transform var(--transition-slow);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   /* Only opacity, no vertical shift — better for images and large blocks */
@@ -247,7 +264,12 @@
   }
 
   .fog-blob {
-    width: 400px;
-    height: 400px;
+    width: 200px;
+    height: 200px;
+
+    @media (min-width: 1024px) {
+      width: 400px;
+      height: 400px;
+    }
   }
 }

@@ -4,9 +4,9 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ title }: SectionHeadingProps) {
   return (
-    <div className="flex items-end gap-5">
-      <h2 className="reveal leading-20 font-light text-6xl">{title}</h2>
-      <div className="flex-1 h-px bg-border mb-3" />
+    <div className="flex items-end gap-5 justify-center lg:justify-start">
+      <h2 className="reveal font-light text-section">{title}</h2>
+      <div className="hidden lg:block flex-1 h-px bg-border mb-3" />
     </div>
   );
 }

@@ -3,8 +3,6 @@ import { useEffect } from "react";
 
 export function RevealObserver() {
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>(".reveal");
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -14,12 +12,23 @@ export function RevealObserver() {
           }
         });
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: "0px 0px -20px 0px" },
     );
 
-    elements.forEach((el) => observer.observe(el));
+    const observe = () => {
+      document.querySelectorAll<HTMLElement>(".reveal:not(.visible)").forEach((el) => {
+        observer.observe(el);
+      });
+    };
 
-    return () => observer.disconnect();
+    observe();
+    // Re-run after paint in case SSR content isn't ready yet
+    const id = setTimeout(observe, 100);
+
+    return () => {
+      clearTimeout(id);
+      observer.disconnect();
+    };
   }, []);
 
   return null;

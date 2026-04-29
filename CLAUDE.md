@@ -18,34 +18,50 @@ Always answer in Ukrainian. Comments in code — English.
 
 ## Structure
 
-portfolio/
+src/
 ├── app/
-│ └── [locale]/
-│ ├── layout.tsx
-│ └── page.tsx
+│   ├── globals.css
+│   └── [locale]/
+│       ├── layout.tsx
+│       └── page.tsx
 ├── components/
-│ ├── common/ # Header, Footer, Navigation
-│ ├── sections/ # HeroSection, ProjectsSection, SkillsSection, AboutSection, ContactSection
-│ └── ui/ # Button, Card, Badge, Modal
-├── data/
-│ ├── projects.ts
-│ └── skills.ts
-├── i18n/
-│ ├── routing.ts
-│ └── request.ts
-├── lib/
-│ ├── utils.ts
-│ └── types.ts
-├── messages/
-│ ├── uk.json # default
-│ ├── en.json
-│ └── pl.json
+│   ├── layout/
+│   │   ├── header/      # Header, HeaderClient, LangSelect, ThemeToggle
+│   │   ├── Footer.tsx
+│   │   ├── ThemeScript.tsx
+│   │   ├── RevealObserver.tsx
+│   │   └── MobileNav.tsx
+│   ├── sections/        # HeroSection, AboutSection, ProjectsSection, SkillsSection, ContactSection
+│   └── ui/
+│       ├── cards/       # ProjectCard, ProjectsGrid, ExperienceCard, ExperienceGrid
+│       ├── icons/       # ArrowIcon, ArrowUpRightIcon, ChevronIcon, GitHubIcon, та ін.
+│       ├── GridBackground.tsx
+│       ├── Marquee.tsx
+│       ├── SectionHeading.tsx
+│       ├── ShowMoreButton.tsx
+│       ├── StatItem.tsx
+│       └── StatusDot.tsx
 ├── config/
-│ └── site.config.ts
-├── public/
-│ ├── images/
-│ └── icons/
-└── proxy.ts          # Next.js 16 замінив middleware.ts на proxy.ts
+│   └── site.config.ts
+├── data/
+│   ├── projects.ts
+│   ├── skills.ts
+│   └── experience.ts
+├── i18n/
+│   ├── routing.ts
+│   └── request.ts
+├── lib/
+│   ├── utils.ts
+│   └── types/           # index.ts, site.ts, project.ts, skill.ts, experience.ts, nav.ts
+├── messages/
+│   ├── uk.json          # default
+│   ├── en.json
+│   └── pl.json
+└── proxy.ts             # Next.js 16 замінив middleware.ts на proxy.ts
+
+public/
+├── images/
+└── icons/
 
 ## Code Rules
 
