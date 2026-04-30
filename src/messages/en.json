@@ -69,5 +69,10 @@
   },
   "footer": {
     "rights": "All rights reserved"
+  },
+  "meta": {
+    "title": "Denys Polupan — Frontend Developer",
+    "description": "Frontend Developer portfolio. Building modern web interfaces with React, Next.js, and TypeScript with attention to detail.",
+    "keywords": "Frontend Developer, React, Next.js, TypeScript, portfolio, web developer"
   }
 }

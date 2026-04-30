@@ -69,5 +69,10 @@
   },
   "footer": {
     "rights": "Всі права захищені"
+  },
+  "meta": {
+    "title": "Денис Полупан — Frontend Developer",
+    "description": "Портфоліо Frontend розробника. Створюю сучасні веб-інтерфейси на React, Next.js та TypeScript з увагою до деталей.",
+    "keywords": "Frontend Developer, React, Next.js, TypeScript, портфоліо, веб-розробник"
   }
 }
