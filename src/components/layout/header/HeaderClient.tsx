@@ -102,7 +102,7 @@ export function HeaderClient() {
           />
           <div
             id="mobile-menu"
-            className="lg:hidden fixed top-[80px] left-4 right-4 z-50 bg-bg/95 backdrop-blur-md border border-border rounded-2xl overflow-hidden"
+            className="lg:hidden fixed top-[96px] left-4 right-4 z-50 bg-bg/95 backdrop-blur-md border border-border rounded-2xl overflow-hidden"
           >
             <ul className="flex flex-col list-none py-2">
               {navLinks.map((link) => (
