@@ -7,7 +7,7 @@ export function ThemeScript() {
       id="theme-init"
       strategy="beforeInteractive"
       dangerouslySetInnerHTML={{
-        __html: `if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')`,
+        __html: `document.documentElement.classList.add('no-transition');if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('no-transition')));`,
       }}
     />
   );

@@ -9,12 +9,12 @@ export function AboutSection() {
     <section id="about" className="relative w-full">
       <div className="absolute inset-0 bg-bg2" />
       <div className="container relative z-10 section">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="flex flex-col gap-7">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div className="flex flex-col gap-5 lg:gap-7">
             <div>
               <h2 className="reveal font-light text-section">{t("title")}</h2>
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 lg:gap-4">
               <p className="reveal reveal-delay-1 leading-5">{t("p1")}</p>
               <p className="reveal reveal-delay-2 leading-5">{t("p2")}</p>
             </div>

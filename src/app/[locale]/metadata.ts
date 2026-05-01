@@ -10,23 +10,25 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
 
+  const fullTitle = `${siteConfig.name} — ${t("title")}`;
+
   return {
     title: {
-      default: t("title"),
+      default: fullTitle,
       template: `%s — ${siteConfig.name}`,
     },
     description: t("description"),
     authors: [{ name: siteConfig.name }],
     keywords: t("keywords").split(", "),
     openGraph: {
-      title: t("title"),
+      title: fullTitle,
       description: t("description"),
       type: "website",
       siteName: siteConfig.name,
     },
     twitter: {
       card: "summary_large_image",
-      title: t("title"),
+      title: fullTitle,
       description: t("description"),
     },
     icons: {

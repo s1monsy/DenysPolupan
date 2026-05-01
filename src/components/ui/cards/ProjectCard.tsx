@@ -17,9 +17,9 @@ export function ProjectCard({ project, githubLabel, liveLabel }: ProjectCardProp
         <span className="ml-2 flex-1 h-5 bg-border/50 rounded-sm" />
       </div>
       <div className="w-full aspect-video bg-accent/10" />
-      <div className="flex flex-col gap-4 p-8">
+      <div className="flex flex-col gap-3 lg:gap-4 p-4 lg:p-8">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium text-2xl -tracking-tighter leading-10">{project.title}</h3>
+          <h3 className="font-medium text-xl lg:text-2xl -tracking-tighter leading-tight lg:leading-10">{project.title}</h3>
           <div className="flex gap-[10px]">
             {project.githubUrl && (
               <a

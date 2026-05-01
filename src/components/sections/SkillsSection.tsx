@@ -16,7 +16,7 @@ function SkillItem({ skill, accent }: SkillItemProps) {
   return (
     <span
       className={cn(
-        "whitespace-nowrap px-7 text-[22px] font-light",
+        "whitespace-nowrap px-4 lg:px-7 text-[16px] lg:text-[22px] font-light",
         accent ? "text-accent" : "text-fg-muted",
       )}
     >
@@ -31,7 +31,7 @@ export function SkillsSection() {
   return (
     <section id="skills" className="relative w-full">
       <div className="w-full bg-bg2">
-        <div className="container relative z-10 section flex flex-col gap-[50px]">
+        <div className="container relative z-10 section flex flex-col gap-8 lg:gap-[50px]">
           <SectionHeading title={t("title")} />
           <ExperienceGrid
             experience={experience}

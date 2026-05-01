@@ -132,6 +132,11 @@
 /* ── Dark Mode Variant ───────────────────────────────────── */
 @variant dark (&:where(.dark, .dark *));
 
+/* ── Prevent transition flash during hydration ───────────── */
+.no-transition * {
+  transition: none !important;
+}
+
 /* ── Base Reset ──────────────────────────────────────────── */
 @layer base {
   *,
@@ -205,14 +210,14 @@
     padding-block: var(--space-2xl);
   }
 
-  /* Fluid hero heading: 36px → 92px */
+  /* Fluid hero heading: 32px → 92px */
   .text-hero {
-    font-size: clamp(36px, 8vw, 92px);
+    font-size: clamp(32px, 8vw, 92px);
   }
 
-  /* Fluid section heading: 28px → 54px */
+  /* Fluid section heading: 22px → 54px */
   .text-section {
-    font-size: clamp(28px, 5vw, 54px);
+    font-size: clamp(22px, 5vw, 54px);
   }
 
   .reveal {

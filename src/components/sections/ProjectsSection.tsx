@@ -8,7 +8,7 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="relative w-full bg-bg">
-      <div className="container relative z-10 section flex flex-col gap-[50px]">
+      <div className="container relative z-10 section flex flex-col gap-8 lg:gap-[50px]">
         <SectionHeading title={t("title")} />
         <ProjectsGrid
           projects={projects}

@@ -10,8 +10,8 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-bg" />
       <GridBackground />
       <div className="fog-blob absolute -top-[150px] -right-[125px] bg-accent/30 rounded-pill blur-3xl pointer-events-none hidden lg:block" />
-      <div className="container relative z-10 flex flex-col gap-9">
-        <div className="flex flex-col gap-5">
+      <div className="container relative z-10 flex flex-col gap-6 lg:gap-9">
+        <div className="flex flex-col gap-3 lg:gap-5">
           <h2 className="reveal relative leading-5 font-body font-medium pl-10 text-accent before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-[30px] before:h-px before:bg-accent">
             {t("role")}
           </h2>
