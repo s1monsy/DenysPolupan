@@ -23,8 +23,10 @@ export function ExperienceGrid({ experience, currentLabel, showMoreLabel, showLe
   return (
     <div className="flex flex-col gap-8 lg:gap-[50px]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {visible.map((item) => (
-          <ExperienceCard key={item.id} experience={item} currentLabel={currentLabel} />
+        {visible.map((item, i) => (
+          <div key={item.id} className={visible.length % 2 !== 0 && i === visible.length - 1 ? "lg:col-span-2 lg:w-1/2 lg:mx-auto" : ""}>
+            <ExperienceCard experience={item} currentLabel={currentLabel} />
+          </div>
         ))}
       </div>
       {hasMore && (

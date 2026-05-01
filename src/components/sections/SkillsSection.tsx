@@ -32,7 +32,7 @@ export function SkillsSection() {
     <section id="skills" className="relative w-full">
       <div className="w-full bg-bg2">
         <div className="container relative z-10 section flex flex-col gap-8 lg:gap-[50px]">
-          <SectionHeading title={t("title")} />
+          <SectionHeading title={t("title")} size="text-[28px] lg:text-section" />
           <ExperienceGrid
             experience={experience}
             currentLabel={t("current")}

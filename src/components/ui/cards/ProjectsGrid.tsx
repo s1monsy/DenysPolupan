@@ -30,13 +30,14 @@ export function ProjectsGrid({
   return (
     <div className="flex flex-col gap-8 lg:gap-[50px]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {visible.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            githubLabel={githubLabel}
-            liveLabel={liveLabel}
-          />
+        {visible.map((project, i) => (
+          <div key={project.id} className={visible.length % 2 !== 0 && i === visible.length - 1 ? "lg:col-span-2 lg:w-1/2 lg:mx-auto" : ""}>
+            <ProjectCard
+              project={project}
+              githubLabel={githubLabel}
+              liveLabel={liveLabel}
+            />
+          </div>
         ))}
       </div>
       {hasMore && (

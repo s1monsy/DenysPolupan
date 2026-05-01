@@ -24,7 +24,6 @@ export async function generateMetadata({
       title: fullTitle,
       description: t("description"),
       type: "website",
-      siteName: siteConfig.name,
     },
     twitter: {
       card: "summary_large_image",
@@ -32,7 +31,7 @@ export async function generateMetadata({
       description: t("description"),
     },
     icons: {
-      icon: "/favicon.ico",
+      icon: "/favicon.png",
     },
   };
 }
