@@ -1,8 +1,15 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function RevealObserver() {
+  const pathname = usePathname();
+
   useEffect(() => {
+    document.querySelectorAll<HTMLElement>(".reveal.visible").forEach((el) => {
+      el.classList.remove("visible");
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -22,14 +29,13 @@ export function RevealObserver() {
     };
 
     observe();
-    // Re-run after paint in case SSR content isn't ready yet
     const id = setTimeout(observe, 100);
 
     return () => {
       clearTimeout(id);
       observer.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

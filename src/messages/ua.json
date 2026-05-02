@@ -74,6 +74,11 @@
   "footer": {
     "rights": "Всі права захищені"
   },
+  "not_found": {
+    "label": "Сторінку не знайдено",
+    "subtitle": "Схоже, ця сторінка кудись зникла.",
+    "btn": "На головну"
+  },
   "meta": {
     "title": "Frontend Developer",
     "description": "Портфоліо Frontend розробника. Створюю сучасні веб-інтерфейси на React, Next.js та TypeScript з увагою до деталей.",

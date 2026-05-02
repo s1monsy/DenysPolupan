@@ -2,6 +2,7 @@ import type { SiteConfig } from "@/lib/types/site";
 
 export const siteConfig: SiteConfig = {
   name: "Денис Полупан",
+  url: "https://denys-polupan.vercel.app",
   role: "Frontend Developer",
   email: "polupan2004denis@gmail.com",
   description: "Створюю сучасні веб-інтерфейси з увагою до деталей",

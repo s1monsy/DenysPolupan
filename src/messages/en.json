@@ -74,6 +74,11 @@
   "footer": {
     "rights": "All rights reserved"
   },
+  "not_found": {
+    "label": "Page not found",
+    "subtitle": "Looks like this page has gone missing.",
+    "btn": "Go home"
+  },
   "meta": {
     "title": "Frontend Developer",
     "description": "Frontend Developer portfolio. Building modern web interfaces with React, Next.js, and TypeScript with attention to detail.",

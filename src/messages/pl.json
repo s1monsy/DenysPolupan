@@ -74,6 +74,11 @@
   "footer": {
     "rights": "Wszelkie prawa zastrzeżone"
   },
+  "not_found": {
+    "label": "Strona nie znaleziona",
+    "subtitle": "Wygląda na to, że ta strona gdzieś zniknęła.",
+    "btn": "Strona główna"
+  },
   "meta": {
     "title": "Frontend Developer",
     "description": "Portfolio Frontend Developera. Tworzę nowoczesne interfejsy webowe w React, Next.js i TypeScript z dbałością o szczegóły.",

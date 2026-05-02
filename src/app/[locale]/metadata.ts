@@ -20,6 +20,15 @@ export async function generateMetadata({
     description: t("description"),
     authors: [{ name: siteConfig.name }],
     keywords: t("keywords").split(", "),
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}`,
+      languages: {
+        "uk-UA": `${siteConfig.url}/ua`,
+        "en": `${siteConfig.url}/en`,
+        "pl": `${siteConfig.url}/pl`,
+        "x-default": `${siteConfig.url}/ua`,
+      },
+    },
     openGraph: {
       title: fullTitle,
       description: t("description"),
