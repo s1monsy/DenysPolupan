@@ -29,8 +29,12 @@ export function CardContainer({ children, className, containerClassName }: CardC
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMouseEntered, setIsMouseEntered] = useState(false);
 
+  function isMobile() {
+    return window.innerWidth < 640;
+  }
+
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (!containerRef.current) return;
+    if (!containerRef.current || isMobile()) return;
     const { left, top, width, height } = containerRef.current.getBoundingClientRect();
     const x = (e.clientX - left - width / 2) / 25;
     const y = (e.clientY - top - height / 2) / 25;
@@ -38,6 +42,7 @@ export function CardContainer({ children, className, containerClassName }: CardC
   }
 
   function handleMouseEnter() {
+    if (isMobile()) return;
     setIsMouseEntered(true);
   }
 

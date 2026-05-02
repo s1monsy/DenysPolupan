@@ -12,7 +12,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, githubLabel, liveLabel }: ProjectCardProps) {
   return (
     <CardContainer className="w-full h-full">
-      <CardBody className="flex flex-col bg-bg border border-border rounded-lg gap-5 hover:scale-[1.02] sm:hover:scale-100 sm:hover:border-accent transition-all duration-200 w-full h-full">
+      <CardBody className="flex flex-col bg-bg border border-border rounded-lg gap-5 sm:hover:border-accent transition-colors duration-200 w-full h-full">
         <CardItem translateZ={20} className="flex items-center gap-1.5 px-4 pt-4">
           <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
           <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
