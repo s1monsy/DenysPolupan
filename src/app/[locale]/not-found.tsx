@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { GridBackground } from "@/components/ui/GridBackground";
 import { ArrowIcon } from "@/components/ui/icons";
 
 export default function NotFound() {
   const t = useTranslations("not_found");
-  const locale = useLocale();
 
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen bg-bg">

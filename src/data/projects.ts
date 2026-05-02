@@ -22,7 +22,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/l0nerof/Threedly",
     liveUrl: "https://threedly.vercel.app/en",
     imageUrl: "/images/projects/project__1.png",
-    featured: true,
   },
   {
     id: "project-2",
@@ -41,7 +40,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/s1monsy/the-wild-oasis-website",
     liveUrl: "https://the-wild-oasis-website-pied-ten.vercel.app/",
     imageUrl: "/images/projects/project___3.png",
-    featured: false,
   },
   {
     id: "project-3",
@@ -61,6 +59,5 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/s1monsy/store-analytics-platform",
     liveUrl: "",
     imageUrl: "/images/projects/project__2.png",
-    featured: false,
   },
 ];

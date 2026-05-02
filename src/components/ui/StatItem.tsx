@@ -6,10 +6,9 @@ interface StatItemProps {
   value: string;
   label: string;
   className?: string;
-  animate?: boolean;
 }
 
-export function StatItem({ value, label, className, animate: animateProp = true }: StatItemProps) {
+export function StatItem({ value, label, className }: StatItemProps) {
   // Split "1+" → target=1, suffix="+"  |  "5" → target=5, suffix=""
   const match = value.match(/^(\d+)(.*)$/);
   const target = match ? parseInt(match[1], 10) : 0;
@@ -23,18 +22,16 @@ export function StatItem({ value, label, className, animate: animateProp = true 
   const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
-    // Check desktop only on client after hydration
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (!animateProp || !isDesktop) return;
+    if (!isDesktop) return;
 
-    // Reset to 0 to start animation
     setDisplay(0);
     setShowSuffix(false);
-  }, [animateProp]);
+  }, []);
 
   useEffect(() => {
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (!animateProp || !isDesktop || !isInView) return;
+    if (!isDesktop || !isInView) return;
 
     const controls = animate(0, target, {
       duration: 1.5,
@@ -44,7 +41,7 @@ export function StatItem({ value, label, className, animate: animateProp = true 
     });
 
     return controls.stop;
-  }, [isInView, target, animateProp]);
+  }, [isInView, target]);
 
   return (
     <div ref={ref} className={`text-center ${className ?? ""}`}>
