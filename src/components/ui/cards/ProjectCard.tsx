@@ -19,22 +19,19 @@ export function ProjectCard({ project, githubLabel, liveLabel }: ProjectCardProp
       </div>
       <div className="relative aspect-video bg-accent/10 mx-[5px] rounded-sm overflow-hidden">
         {project.imageUrl && (
-          <Image
-            src={project.imageUrl}
-            alt={project.title}
-            fill
-            className="object-cover"
-          />
+          <Image src={project.imageUrl} alt={project.title} fill className="object-cover" />
         )}
       </div>
       <div className="flex flex-col gap-3 lg:gap-4 p-4 lg:p-8">
-        <div className="flex items-center justify-between">
-          <h3 className="font-medium text-xl lg:text-2xl -tracking-tighter leading-tight lg:leading-10">{project.title}</h3>
-          <div className="flex gap-[10px]">
+        <div className="flex items-start sm:items-center justify-between">
+          <h3 className="font-medium text-xl lg:text-2xl -tracking-tighter leading-tight lg:leading-10">
+            {project.title}
+          </h3>
+          <div className="flex flex-col sm:flex-row gap-1.5 sm:gap-[10px]">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
-                className="flex items-center border border-border rounded-sm pl-2.5 pr-2.5 pt-1 pb-1 text-[12px] text-fg-muted hover:text-accent hover:border-accent"
+                className="flex items-center justify-center border border-border rounded-sm px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-[12px] text-fg-muted hover:text-accent hover:border-accent"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -44,7 +41,7 @@ export function ProjectCard({ project, githubLabel, liveLabel }: ProjectCardProp
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
-                className="bg-accent gap-1 flex items-center rounded-sm pl-2.5 pr-2.5 pt-1.5 pb-1.5 text-white hover:-translate-y-1 transition-transform duration-200"
+                className="bg-accent gap-1 flex items-center justify-center rounded-sm px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-[12px] text-white hover:-translate-y-1 transition-transform duration-200"
                 target="_blank"
                 rel="noopener noreferrer"
               >

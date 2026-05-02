@@ -13,9 +13,13 @@ export function AboutSection() {
 
   function toggle() {
     if (expanded) {
-      btnRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setExpanded(false);
+      setTimeout(() => {
+        btnRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 0);
+    } else {
+      setExpanded(true);
     }
-    setExpanded(!expanded);
   }
 
   return (
