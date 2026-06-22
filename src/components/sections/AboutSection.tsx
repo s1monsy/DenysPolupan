@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { StatItem } from "@/components/ui/StatItem";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 
 export function AboutSection() {
@@ -55,20 +54,15 @@ export function AboutSection() {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="reveal reveal-fade relative w-full aspect-2/3 lg:aspect-3/4 rounded-sm overflow-hidden">
+            <div className="reveal reveal-fade relative w-full aspect-2/3 lg:aspect-3/4 rounded-md overflow-hidden">
               <Image
-                src="/images/img__1.jpg"
+                src="/images/denys__polupan.png"
                 alt="Денис Полупан"
                 fill
                 loading="lazy"
                 className="object-cover object-[center_50%]"
               />
             </div>
-            <dl className="flex justify-between gap-6">
-              <StatItem value="1+" label={t("stat_experience")} className="reveal reveal-delay-1" />
-              <StatItem value="5+" label={t("stat_projects")} className="reveal reveal-delay-2" />
-              <StatItem value="5" label={t("stat_repos")} className="reveal reveal-delay-3" />
-            </dl>
           </div>
         </div>
       </div>

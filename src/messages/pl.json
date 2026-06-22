@@ -19,10 +19,7 @@
     "p3": "Z natury jestem ciekawy i lubię zgłębiać, jak rzeczy działają pod powierzchnią. Dla mnie technologia to nie tylko zestaw narzędzi — to sposób myślenia. Lubię eksplorować nowe trendy, eksperymentować z pomysłami i znajdować mądrzejsze sposoby budowania i ulepszania rzeczy.",
     "p4": "Cenię otwartą i szczerą komunikację i łatwo adaptuję się do różnych stref czasowych i stylów pracy. Czy współpracuję z zespołem, czy bezpośrednio z klientem — zawsze skupiam się na wzajemnym zrozumieniu, jasności i realnym wpływie, a nie tylko na odhaczaniu zadań.",
     "read_more": "Czytaj więcej",
-    "read_less": "Zwiń",
-    "stat_experience": "Rok doświadczenia",
-    "stat_projects": "Projektów",
-    "stat_repos": "Repozytoria open source"
+    "read_less": "Zwiń"
   },
   "skills": {
     "title": "Umiejętności i doświadczenie",
