@@ -1,23 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
-
 import { SunIcon, MoonIcon } from "@/components/ui/icons";
+import { DARK_THEME, LIGHT_THEME, THEME_STORAGE_KEY } from "@/lib/theme";
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("theme") === "dark";
-    document.documentElement.classList.toggle("dark", saved);
-    setIsDark(saved);
-  }, []);
-
   const toggle = () => {
-    const next = !isDark;
+    const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setIsDark(next);
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next ? DARK_THEME : LIGHT_THEME);
+    } catch {}
   };
 
   return (
@@ -26,7 +19,12 @@ export function ThemeToggle() {
       onClick={toggle}
       className="flex items-center justify-center w-8 h-8 rounded-sm border border-border text-fg-muted hover:text-fg hover:border-accent transition-colors duration-[--duration-base]"
     >
-      {isDark ? <SunIcon /> : <MoonIcon />}
+      <span className="dark:hidden" aria-hidden="true">
+        <MoonIcon />
+      </span>
+      <span className="hidden dark:block" aria-hidden="true">
+        <SunIcon />
+      </span>
     </button>
   );
 }

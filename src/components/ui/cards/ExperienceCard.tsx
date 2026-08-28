@@ -11,7 +11,7 @@ export function ExperienceCard({ experience, currentLabel }: ExperienceCardProps
   const t = useTranslations(`experience.${experience.id}`);
 
   return (
-    <div className="flex flex-col text-fg gap-3 lg:gap-3.5 p-4 lg:p-8 bg-bg2 border border-border rounded-lg hover:border-accent transition-transform duration-200 hover:scale-[1.02] will-change-transform">
+    <div className="flex h-full flex-col text-fg gap-3 lg:gap-3.5 p-4 lg:p-8 bg-bg2 border border-border rounded-lg hover:border-accent transition-transform duration-200 hover:scale-[1.02] will-change-transform">
       <div className="flex items-start justify-between">
         <span className="text-sm text-accent shrink-0">{t("period")}</span>
         {experience.current && <StatusDot label={currentLabel} />}

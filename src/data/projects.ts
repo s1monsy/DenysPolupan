@@ -4,8 +4,6 @@ export const projects: Project[] = [
   {
     id: "project-1",
     title: "Threedly",
-    description:
-      "Threedly - сучасний преміум-маркетплейс 3D-моделей, орієнтований на українську та англомовну аудиторію, з акцентом на якісний UI та зручний пошук активів",
     technologies: [
       "Next.js",
       "React",
@@ -26,8 +24,6 @@ export const projects: Project[] = [
   {
     id: "project-2",
     title: "The Wild Oasis",
-    description:
-      "The Wild Oasis — це сервіс для відпочинку в горах/лісі, де люди можуть знайти затишну cabin, подивитися інформацію про неї і забронювати проживання.",
     technologies: [
       "Next.js",
       "React",
@@ -44,8 +40,6 @@ export const projects: Project[] = [
   {
     id: "project-3",
     title: "Trade Point Data Dashboard",
-    description:
-      "Дашборд для управління торговою точкою: облік продажів по змінах, інвентаризація з мінімальними залишками, звіти з фільтрацією по датах та експортом. Автентифікація через Supabase, темна/світла тема, адаптивний інтерфейс.",
     technologies: [
       "Next.js",
       "TypeScript",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { Project } from "@/lib/types/project";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
@@ -10,6 +11,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, githubLabel, liveLabel }: ProjectCardProps) {
+  const t = useTranslations(`projects.items.${project.id}`);
+
   return (
     <CardContainer className="w-full h-full">
       <CardBody className="flex flex-col bg-bg border border-border rounded-lg gap-5 sm:hover:border-accent transition-colors duration-200 w-full h-full">
@@ -60,7 +63,7 @@ export function ProjectCard({ project, githubLabel, liveLabel }: ProjectCardProp
             </div>
           </CardItem>
           <CardItem translateZ={20} className="flex flex-col gap-4 w-full">
-            <p className="text-sm text-fg-muted leading-6">{project.description}</p>
+            <p className="text-sm text-fg-muted leading-6">{t("description")}</p>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span

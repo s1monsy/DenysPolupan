@@ -44,13 +44,26 @@
     "live": "Live",
     "featured": "Featured",
     "show_more": "Show more",
-    "show_less": "Show less"
+    "show_less": "Show less",
+    "items": {
+      "project-1": {
+        "description": "Threedly is a modern premium marketplace for 3D models, built for Ukrainian and English-speaking audiences with a strong focus on polished UI and convenient asset discovery."
+      },
+      "project-2": {
+        "description": "The Wild Oasis is a mountain and forest getaway service where users can find a cozy cabin, view detailed information, and book their stay."
+      },
+      "project-3": {
+        "description": "A dashboard for managing a trade point: shift-based sales tracking, inventory with minimum stock levels, date-filtered reports, and export. Includes Supabase authentication, dark/light theme, and a responsive interface."
+      }
+    }
   },
   "contact": {
     "title": "Let's talk",
     "description": "Open to freelance, full-time roles, and interesting collaborations.",
     "download_resume": "View my resume",
-    "write_letter": "Write a letter"
+    "write_letter": "Write a letter",
+    "copy_email": "Copy email",
+    "copied_email": "Email copied"
   },
   "experience": {
     "exp1": {

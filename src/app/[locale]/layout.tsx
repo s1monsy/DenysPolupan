@@ -1,11 +1,12 @@
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/layout/RevealObserver";
-import { ThemeScript } from "@/components/layout/ThemeScript";
 import "../globals.css";
 
 export { generateMetadata } from "./metadata";
@@ -42,7 +43,11 @@ export default async function Layout({ children, params }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${dmSans.variable} ${cormorantGaramond.variable} flex flex-col min-h-screen`}>
-        <ThemeScript />
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <RevealObserver />
           <Header />

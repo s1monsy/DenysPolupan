@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       label: "LinkedIn",
-      url: "https://www.linkedin.com/in/denyspolupan/",
+      url: "https://www.linkedin.com/in/denys-polupan/",
       icon: "linkedin",
     },
     {

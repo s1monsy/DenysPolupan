@@ -44,13 +44,26 @@
     "live": "Zobacz",
     "featured": "Wyróżniony",
     "show_more": "Pokaż więcej",
-    "show_less": "Pokaż mniej"
+    "show_less": "Pokaż mniej",
+    "items": {
+      "project-1": {
+        "description": "Threedly to nowoczesny premium marketplace modeli 3D, skierowany do odbiorców ukraińsko- i anglojęzycznych, z naciskiem na dopracowany UI i wygodne wyszukiwanie zasobów."
+      },
+      "project-2": {
+        "description": "The Wild Oasis to serwis wypoczynkowy w górach i lesie, w którym użytkownicy mogą znaleźć przytulną cabin, zobaczyć szczegółowe informacje i zarezerwować pobyt."
+      },
+      "project-3": {
+        "description": "Dashboard do zarządzania punktem sprzedaży: ewidencja sprzedaży według zmian, inwentaryzacja z minimalnymi stanami magazynowymi, raporty z filtrowaniem po datach i eksportem. Zawiera autentykację przez Supabase, tryb ciemny/jasny oraz responsywny interfejs."
+      }
+    }
   },
   "contact": {
     "title": "Porozmawiajmy",
     "description": "Otwarty na freelance, pracę stałą i ciekawe współprace.",
     "download_resume": "Zobacz moje CV",
-    "write_letter": "Napisz wiadomość"
+    "write_letter": "Napisz wiadomość",
+    "copy_email": "Kopiuj email",
+    "copied_email": "Email skopiowany"
   },
   "experience": {
     "exp1": {
