@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     id: "project-1",
     title: "Threedly",
+    category: "commercial",
     technologies: [
       "Next.js",
       "React",
@@ -24,6 +25,7 @@ export const projects: Project[] = [
   {
     id: "project-2",
     title: "The Wild Oasis",
+    category: "pet",
     technologies: [
       "Next.js",
       "React",
@@ -40,6 +42,7 @@ export const projects: Project[] = [
   {
     id: "project-3",
     title: "Trade Point Data Dashboard",
+    category: "pet",
     technologies: [
       "Next.js",
       "TypeScript",

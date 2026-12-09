@@ -21,8 +21,8 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <HeroSection />
-      <AboutSection />
       <ProjectsSection />
+      <AboutSection />
       <SkillsSection />
       <ContactSection />
     </>

@@ -45,6 +45,13 @@
     }
   },
   "projects": {
+    "filter": "Project category",
+    "all": "All",
+    "commercial": "Commercial",
+    "pet": "Pet projects",
+    "gallery": "Explore projects",
+    "read": "Read about this project",
+    "stack": "Stack",
     "title": "Projects",
     "github": "GitHub",
     "live": "Live",
