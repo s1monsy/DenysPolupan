@@ -23,6 +23,9 @@
   font-size: clamp(2.875rem, 7.2vw, 6rem);
 }
 
+.site-footer-compact .site-footer-inner { padding-top: 0; }
+.site-footer-compact .site-footer-base { border-top: 0; }
+
 .site-footer-grid {
   @apply grid grid-cols-2 gap-3.5 pt-6;
   padding-bottom: clamp(25px, 5vw, 52px);

@@ -5,6 +5,7 @@
 @import "../styles/sections/hero.css" layer(components);
 @import "../styles/sections/projects.css" layer(components);
 @import "../styles/sections/about.css" layer(components);
+@import "../styles/pages/not-found.css" layer(components);
 @import "../styles/motion.css" layer(components);
 
 /* ── Design Tokens ───────────────────────────────────────── */
@@ -229,13 +230,6 @@
   /* Fluid section heading: 22px → 54px */
   .text-section {
     font-size: clamp(22px, 5vw, 54px);
-  }
-
-  /* Fluid 404 heading: 120px → 220px */
-  .text-404 {
-    font-size: clamp(120px, 20vw, 220px);
-    letter-spacing: -0.04em;
-    line-height: 0.85;
   }
 
   .reveal {

@@ -1,0 +1,38 @@
+.not-found {
+  @apply grid flex-1 place-items-center px-5 py-12 text-center;
+  color: #f8faff;
+  background: radial-gradient(ellipse at 50% 35%, #465ce5, transparent 68%), #2d43cf;
+}
+
+.not-found-content {
+  @apply grid justify-items-center gap-4;
+  width: min(100%, 34rem);
+}
+
+.not-found-code {
+  font-size: clamp(5rem, 17vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 820;
+  color: #d9ee7e;
+}
+
+.not-found-content h1 {
+  font-size: clamp(1.5rem, 5vw, 2.625rem);
+  font-weight: 760;
+  text-wrap: balance;
+}
+
+.not-found-description {
+  max-width: 38ch;
+  color: #e1e8ff;
+}
+
+.not-found-home {
+  @apply mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm px-4 font-semibold;
+  background: #d9ee7e;
+  color: #222d1b;
+}
+
+.not-found-home:hover { background: #e6f598; }
+.not-found-home:focus-visible { outline: 2px solid #f8faff; outline-offset: 4px; }

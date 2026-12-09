@@ -2,15 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/routing";
 
 const navigation = ["projects", "about", "contact"] as const;
 type Section = (typeof navigation)[number];
 
 export function HeaderNavigation() {
   const t = useTranslations("nav");
+  const onHome = usePathname() === "/";
   const [active, setActive] = useState<Section>();
 
   useEffect(() => {
+    if (!onHome) return;
     let frame = 0;
     const header = document.querySelector(".site-header");
     const sections = navigation.map((id) => document.getElementById(id));
@@ -40,12 +43,14 @@ export function HeaderNavigation() {
       window.removeEventListener("scroll", schedule);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [onHome]);
 
   return (
     <nav className="site-header-nav" aria-label={t("navigation")}>
-      {navigation.map((section) => (
+      {navigation.map((section) => onHome ? (
         <a key={section} href={`#${section}`} aria-current={active === section ? "location" : undefined}>{t(section)}</a>
+      ) : (
+        <Link key={section} href={`/#${section}`}>{t(section)}</Link>
       ))}
     </nav>
   );
