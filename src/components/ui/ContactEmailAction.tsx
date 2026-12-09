@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ContactEmailActionProps {
   email: string;
@@ -51,11 +52,11 @@ export function ContactEmailAction({
     <div>
       <div className="site-footer-email-row">
         <a href={`mailto:${email}`}>{email}</a>
-        <button type="button" onClick={handleCopy} aria-label={copyLabel}
+        <Button variant="studio" size="icon" onClick={handleCopy} aria-label={copyLabel}
           title={status === "copied" ? copiedLabel : copyLabel}
           className="site-footer-copy" data-copied={status === "copied"}>
           {status === "copied" ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-        </button>
+        </Button>
       </div>
       <p role="status" className={status === "error" ? "site-footer-copy-error" : "sr-only"}>
         {status === "copied" ? copiedLabel : status === "error" ? errorLabel : ""}

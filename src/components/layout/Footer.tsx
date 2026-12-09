@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import { siteConfig } from "@/config/site.config";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, TelegramIcon } from "@/components/ui/icons";
 import { ContactEmailAction } from "@/components/ui/ContactEmailAction";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { KyivClock } from "./KyivClock";
 
 const icons: Record<string, JSX.Element> = {
@@ -25,7 +27,7 @@ export function Footer() {
       <div className="site-footer-inner">
         <h2 id="footer-title">{t("title")}</h2>
         <div className="site-footer-grid">
-          <div className="site-footer-intro">
+          <Card className="site-footer-intro">
             <p>{t("description")}</p>
             <div className="site-footer-availability">
               <p>{t("availability")}</p>
@@ -37,8 +39,8 @@ export function Footer() {
               <p id="footer-clock-label">{t("kyiv_time")}</p>
               <KyivClock />
             </div>
-          </div>
-          <div className="site-footer-details">
+          </Card>
+          <Card className="site-footer-details">
             <ContactEmailAction
               email={email}
               copyLabel={t("copy_email")}
@@ -46,10 +48,14 @@ export function Footer() {
               errorLabel={t("copy_error")}
             />
             <div className="site-footer-actions">
-              <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{t("write_letter")}</a>
-              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="site-footer-resume">
-                {t("download_resume")} <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
+              <Button asChild variant="studio" size="auto">
+                <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{t("write_letter")}</a>
+              </Button>
+              <Button asChild variant="studio" size="auto" className="site-footer-resume">
+                <a href="/resume.pdf" target="_blank" rel="noreferrer">
+                  {t("download_resume")} <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </Button>
             </div>
             <ul className="site-footer-socials" aria-label={t("socials")}>
               {socials.map(({ label, url, icon }) => (
@@ -62,13 +68,13 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Card>
         </div>
         <div className="site-footer-base">
           <small>© {new Date().getFullYear()} {profile("first_name")} {profile("last_name")}</small>
-          <a href="#home" aria-label={t("back_to_top")} className="site-footer-top">
-            <ArrowUp size={19} aria-hidden="true" />
-          </a>
+          <Button asChild variant="studio" size="icon" className="site-footer-top">
+            <a href="#home" aria-label={t("back_to_top")}><ArrowUp size={19} aria-hidden="true" /></a>
+          </Button>
         </div>
       </div>
     </footer>

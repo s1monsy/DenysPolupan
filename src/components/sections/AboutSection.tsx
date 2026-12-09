@@ -8,6 +8,7 @@ import { SkillsPanel } from "./about/SkillsPanel";
 import { LocationGlobe } from "./about/LocationGlobe";
 import { ExperienceDot } from "./about/ExperienceDot";
 import { div as MotionDiv } from "framer-motion/client";
+import { Card } from "@/components/ui/card";
 
 const process = [
   { key: "clarify", Icon: ScanLine },
@@ -26,21 +27,23 @@ export function AboutSection() {
       <div className="about-inner">
         <h2 id="about-title">{t("title")}</h2>
         <div className="about-grid">
-          <div className="about-intro"><p>{t("p1")}</p></div>
+          <Card className="about-intro"><p>{t("p1")}</p></Card>
           {project && current && (
-            <article className="about-current">
-              <p>{entries(`${current.id}.period`)} · {entries(`${current.id}.type`)}</p>
-              <h3>{project.title}</h3>
-              <p>{entries(`${current.id}.title`)}</p>
-              <a href={`#${project.id}`}>{t("project_link")} <ArrowUpRight size={15} aria-hidden="true" /></a>
-            </article>
+            <Card asChild className="about-current">
+              <article>
+                <p>{entries(`${current.id}.period`)} · {entries(`${current.id}.type`)}</p>
+                <h3>{project.title}</h3>
+                <p>{entries(`${current.id}.title`)}</p>
+                <a href={`#${project.id}`}>{t("project_link")} <ArrowUpRight size={15} aria-hidden="true" /></a>
+              </article>
+            </Card>
           )}
           <SkillsPanel />
-          <div className="about-location">
+          <Card className="about-location">
             <h3>{t("location")}</h3>
             <p>{t("country")}</p>
             <LocationGlobe label={t("location")} />
-          </div>
+          </Card>
         </div>
 
         <AboutTopics />
@@ -74,7 +77,7 @@ export function AboutSection() {
                     <Icon size={19} />
                     {entry.current && <ExperienceDot />}
                   </div>
-                  <article className="about-timeline-card">
+                  <Card asChild className="about-timeline-card"><article>
                     <div>
                       <h4>{entries(`${entry.id}.title`)}</h4>
                       <p className="about-timeline-meta">{entries(`${entry.id}.company`)}</p>
@@ -88,7 +91,7 @@ export function AboutSection() {
                         <Icon size={44} strokeWidth={1.25} />
                       )}
                     </div>
-                  </article>
+                  </article></Card>
                 </li>
               );
             })}

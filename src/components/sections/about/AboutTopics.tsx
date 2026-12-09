@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { MessagesSquare, ScanLine, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const topics = [
   { key: "tools", copy: "p2", Icon: Wrench },
@@ -12,22 +12,21 @@ const topics = [
 
 export function AboutTopics() {
   const t = useTranslations("about");
-  const [selected, setSelected] = useState(0);
-
   return (
-    <div className="about-topics">
-      <div className="about-topic-controls" role="group" aria-label={t("title")}>
-        {topics.map(({ key, Icon }, index) => (
-          <button key={key} type="button" aria-pressed={selected === index}
-            aria-controls="about-topic-panel" onClick={() => setSelected(index)}>
+    <Tabs className="about-topics" defaultValue="tools">
+      <TabsList className="about-topic-controls" aria-label={t("title")}>
+        {topics.map(({ key, Icon }) => (
+          <TabsTrigger key={key} value={key}>
             <Icon size={17} aria-hidden="true" />
             {t(`topics.${key}`)}
-          </button>
+          </TabsTrigger>
         ))}
-      </div>
-      <div id="about-topic-panel" className="about-topic-panel" aria-live="polite">
-        <p key={selected}>{t(topics[selected].copy)}</p>
-      </div>
-    </div>
+      </TabsList>
+      {topics.map(({ key, copy }) => (
+        <TabsContent key={key} value={key} className="about-topic-panel">
+          <p>{t(copy)}</p>
+        </TabsContent>
+      ))}
+    </Tabs>
   );
 }

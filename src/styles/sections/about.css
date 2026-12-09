@@ -90,13 +90,13 @@
 
 .about-stack-groups button { border: 1px solid #8398cb; }
 
-.about-stack-groups button[aria-pressed="true"] {
+.about-stack-groups button[data-preview-active="true"] {
   background: var(--about-lime);
   border-color: var(--about-lime);
   color: #222d1b;
 }
 
-.about-stack-options button[aria-pressed="true"] {
+.about-stack-options button[data-preview-active="true"] {
   color: var(--about-lime);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -131,7 +131,7 @@
   color: var(--about-muted);
 }
 
-.about-topic-controls button[aria-pressed="true"] {
+.about-topic-controls button[data-state="active"] {
   border-bottom-color: currentColor;
   color: var(--about-accent);
 }

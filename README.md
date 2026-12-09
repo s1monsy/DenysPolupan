@@ -10,6 +10,7 @@ Personal developer portfolio with multilingual support.
 - **React 19**
 - **TypeScript 5**
 - **Tailwind CSS 4**
+- **shadcn/ui and Radix UI** — shared UI components styled for Studio
 - **Framer Motion** — animations
 - **next-intl 4** — Ukrainian and English localization
 - **Vercel** — deployment

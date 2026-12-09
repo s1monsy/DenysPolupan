@@ -79,7 +79,7 @@
   .site-header-mark circle:nth-child(3n + 1) { --dot-x: 2px; --dot-y: -3px; animation-delay: -0.2s; }
   .site-header-mark circle:nth-child(3n + 2) { --dot-x: -3px; --dot-y: 2px; animation-delay: -0.5s; }
   .site-header-mark circle:nth-child(3n) { --dot-x: 1px; --dot-y: 3px; animation-delay: -0.7s; }
-  .site-header-theme::before { transition: translate 180ms ease-out; }
+  .site-header-theme-thumb { transition: translate 180ms ease-out; }
 }
 
 @keyframes monogram-drift {
@@ -101,7 +101,7 @@
 }
 
 .site-header-languages a,
-.site-header-theme span {
+.site-header-theme-icon {
   @apply grid size-[38px] place-items-center rounded-full;
 }
 
@@ -110,27 +110,26 @@
 }
 
 .site-header-languages a[aria-current="page"],
-.site-header-theme::before {
+.site-header-theme-thumb {
   background: var(--header-selected);
   color: #38291b;
 }
 
-.site-header-theme::before {
+.site-header-theme-thumb {
   @apply absolute top-0.5 left-0.5 -z-10 size-[38px] rounded-full;
 
-  content: "";
 }
 
-.dark .site-header-theme::before {
+.dark .site-header-theme-thumb {
   translate: 100% 0;
 }
 
-.site-header-theme span:first-child,
-.dark .site-header-theme span:last-child {
+.site-header-theme-icon:first-child,
+.dark .site-header-theme-icon:nth-child(2) {
   color: #38291b;
 }
 
-.dark .site-header-theme span:first-child {
+.dark .site-header-theme-icon:first-child {
   color: inherit;
 }
 

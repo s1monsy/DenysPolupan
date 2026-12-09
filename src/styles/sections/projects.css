@@ -51,7 +51,7 @@
   color: var(--projects-muted);
 }
 
-.projects-filter button[aria-pressed="true"] {
+.projects-filter button[data-state="on"] {
   color: var(--projects-active-ink);
 }
 
@@ -116,7 +116,7 @@
   overflow-wrap: anywhere;
 }
 
-.projects-thumbnails button:is(:hover, [aria-pressed="true"]) {
+.projects-thumbnails button:is(:hover, [data-state="on"]) {
   background: var(--projects-hover);
   border-color: var(--projects-accent);
   color: var(--projects-accent);

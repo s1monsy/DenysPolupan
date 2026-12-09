@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { div as MotionDiv, h1 as MotionH1, p as MotionP } from "framer-motion/client";
 import portrait from "../../../public/images/denys__polupan.png";
 import { HeroLight } from "./HeroLight";
+import { Button } from "@/components/ui/button";
 
 const entrance = {
   initial: { opacity: 0.7, y: 13 },
@@ -35,12 +36,12 @@ export function HeroSection() {
           </MotionP>
           <MotionP {...entrance} transition={{ ...entrance.transition, delay: 0.185 }} className="hero-tagline">{t("tagline")}</MotionP>
           <MotionDiv {...entrance} transition={{ ...entrance.transition, delay: 0.24 }} className="hero-actions">
-            <a href="#projects" className="hero-projects-link">
-              {t("cta_projects")}
-            </a>
-            <a href="#contact" className="hero-contact-link">
-              {t("cta_contact")}
-            </a>
+            <Button asChild variant="studio" size="auto" className="hero-projects-link">
+              <a href="#projects">{t("cta_projects")}</a>
+            </Button>
+            <Button asChild variant="studio" size="auto" className="hero-contact-link">
+              <a href="#contact">{t("cta_contact")}</a>
+            </Button>
           </MotionDiv>
         </div>
         <MotionDiv {...entrance} className="hero-portrait-frame">

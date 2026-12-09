@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Project } from "@/lib/types/project";
+import { Card } from "@/components/ui/card";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const filters = ["all", "commercial", "pet"] as const;
 type Filter = (typeof filters)[number];
@@ -91,22 +93,26 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
     setSelectedId(next.id);
   }
 
+  function selectFilter(value: string) {
+    const next = filters.find((item) => item === value);
+    if (!next) return;
+    const linkedProject = projects.find((project) => `#${project.id}` === window.location.hash);
+    if (linkedProject && next !== "all" && linkedProject.category !== next) {
+      window.history.replaceState(null, "", "#projects");
+    }
+    setFilter(next);
+  }
+
   return (
     <>
-      <div className="projects-filter" role="group" aria-label={t("filter")}>
+      <ToggleGroup type="single" value={filter} onValueChange={selectFilter} className="projects-filter" aria-label={t("filter")}>
         {filters.filter((value) => value === "all" || projects.some((project) => project.category === value)).map((value) => (
-          <button key={value} type="button" aria-pressed={value === filter} onClick={() => {
-            const linkedProject = projects.find((project) => `#${project.id}` === window.location.hash);
-            if (linkedProject && value !== "all" && linkedProject.category !== value) {
-              window.history.replaceState(null, "", "#projects");
-            }
-            setFilter(value);
-          }}>
+          <ToggleGroupItem key={value} value={value}>
             {value === filter && <motion.span className="projects-filter-indicator" layoutId="studio-project-filter" aria-hidden="true" />}
             {t(value)}
-          </button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
       <div className="projects-grid">
         <aside className="projects-stage" aria-label={t("gallery")}>
           {selected.imageUrl && (
@@ -145,25 +151,27 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
             <strong aria-live="polite">{selected.title}</strong>
             <a href={`#${selected.id}`}>{t("read")}</a>
           </div>
-          <div className="projects-thumbnails" role="group" aria-label={t("gallery")}>
-            {visible.map((project, index) => (
-              <button key={project.id} type="button" aria-pressed={project.id === selected.id} onClick={() => {
-                setDirection(index >= position ? 1 : -1);
-                setSelectedId(project.id);
-              }}>
+          <ToggleGroup type="single" value={selected.id} className="projects-thumbnails" aria-label={t("gallery")}
+            onValueChange={(id) => {
+              if (!id) return;
+              setDirection(visible.findIndex((project) => project.id === id) >= position ? 1 : -1);
+              setSelectedId(id);
+            }}>
+            {visible.map((project) => (
+              <ToggleGroupItem key={project.id} value={project.id}>
                 {project.imageUrl && (
                   <span className="projects-thumbnail">
                     <Image src={project.imageUrl} alt="" fill sizes="(max-width: 899px) 33vw, 20vw" />
                   </span>
                 )}
                 <span>{project.title}</span>
-              </button>
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
         </aside>
         <div>
           {visible.map((project) => (
-            <article key={project.id} id={project.id} className="projects-card">
+            <Card key={project.id} asChild className="projects-card"><article id={project.id}>
               <h3>{project.title}</h3>
               <p>{t(`items.${project.id}.description`)}</p>
               <div className="projects-links">
@@ -176,7 +184,7 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
                   {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
                 </ul>
               </details>
-            </article>
+            </article></Card>
           ))}
         </div>
       </div>
