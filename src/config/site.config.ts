@@ -1,5 +1,7 @@
 import type { SiteConfig } from "@/lib/types/site";
 
+export const showHolidayDecoration = true;
+
 export const siteConfig: SiteConfig = {
   name: "Денис Полупан",
   url: "https://denys-polupan.vercel.app",

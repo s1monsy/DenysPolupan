@@ -1,0 +1,10 @@
+.holiday-decoration {
+  @apply pointer-events-none fixed top-0 left-0 size-[100px] select-none;
+  z-index: 51;
+  visibility: hidden;
+  transform: translate3d(calc(var(--holiday-x) - 50%), calc(var(--holiday-y) - 50%), 0)
+    rotate(var(--holiday-angle)) scale(var(--holiday-scale));
+}
+
+.holiday-decoration[data-position] { visibility: visible; }
+.holiday-decoration svg { @apply block size-full overflow-visible; }

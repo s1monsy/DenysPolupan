@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <a href="#home" className="site-header-mark" aria-label={t("home")}>
+        <a href="#home" className="site-header-mark" data-holiday-dock aria-label={t("home")}>
           <svg viewBox="0 0 60 34" fill="currentColor" aria-hidden="true">
             {monogram.flatMap((row, y) =>
               [...row].map((dot, x) =>

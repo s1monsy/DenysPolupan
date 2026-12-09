@@ -44,7 +44,7 @@ export function HeroSection() {
             </Button>
           </MotionDiv>
         </div>
-        <MotionDiv {...entrance} className="hero-portrait-frame">
+        <MotionDiv {...entrance} className="hero-portrait-frame" data-holiday-portrait>
           <Image
             src={portrait}
             alt={`${t("first_name")} ${t("last_name")}`}
