@@ -1,6 +1,7 @@
 import { Onest } from "next/font/google";
+import { notFound } from "next/navigation";
 import Script from "next/script";
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -9,7 +10,7 @@ import { RevealObserver } from "@/components/layout/RevealObserver";
 import { SwarmProvider } from "@/components/ui/swarm/SwarmProvider";
 import "../globals.css";
 
-export { generateMetadata } from "./metadata";
+export { generateMetadata } from "@/lib/seo/metadata";
 
 const onest = Onest({
   subsets: ["latin", "cyrillic"],
@@ -28,6 +29,8 @@ export function generateStaticParams() {
 
 export default async function Layout({ children, params }: Props) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
   setRequestLocale(locale);
   const messages = await getMessages();
 

@@ -18,6 +18,7 @@ export async function generateMetadata({
       template: `%s — ${siteConfig.name}`,
     },
     description: t("description"),
+    robots: { index: false },
     authors: [{ name: siteConfig.name }],
     keywords: t("keywords").split(", "),
     alternates: {
