@@ -1,8 +1,75 @@
+import type { JSX } from "react";
+import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { siteConfig } from "@/config/site.config";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, TelegramIcon } from "@/components/ui/icons";
+import { ContactEmailAction } from "@/components/ui/ContactEmailAction";
+import { KyivClock } from "./KyivClock";
+
+const icons: Record<string, JSX.Element> = {
+  github: <GitHubIcon />,
+  linkedin: <LinkedInIcon />,
+  telegram: <TelegramIcon />,
+  instagram: <InstagramIcon />,
+};
+
+const availability = ["full_time", "freelance", "collaboration"] as const;
+
 export function Footer() {
+  const t = useTranslations("contact");
+  const profile = useTranslations("hero");
+  const { email, socials } = siteConfig;
+
   return (
-    <footer className="border-t border-border mt-auto">
-      <div className="container py-8 flex items-center justify-center text-sm text-fg-muted">
-        <p>Copyright &copy;{new Date().getFullYear()} Денис Полупан</p>
+    <footer id="contact" className="site-footer" aria-labelledby="footer-title">
+      <div className="site-footer-inner">
+        <h2 id="footer-title">{t("title")}</h2>
+        <div className="site-footer-grid">
+          <div className="site-footer-intro">
+            <p>{t("description")}</p>
+            <div className="site-footer-availability">
+              <p>{t("availability")}</p>
+              <ul>
+                {availability.map((option) => <li key={option}>{t(option)}</li>)}
+              </ul>
+            </div>
+            <div className="site-footer-clock">
+              <p id="footer-clock-label">{t("kyiv_time")}</p>
+              <KyivClock />
+            </div>
+          </div>
+          <div className="site-footer-details">
+            <ContactEmailAction
+              email={email}
+              copyLabel={t("copy_email")}
+              copiedLabel={t("copied_email")}
+              errorLabel={t("copy_error")}
+            />
+            <div className="site-footer-actions">
+              <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{t("write_letter")}</a>
+              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="site-footer-resume">
+                {t("download_resume")} <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <ul className="site-footer-socials" aria-label={t("socials")}>
+              {socials.map(({ label, url, icon }) => (
+                <li key={label}>
+                  <a href={url} target="_blank" rel="noreferrer">
+                    <span aria-hidden="true">{icons[icon]}</span>
+                    <span>{label}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="site-footer-base">
+          <small>© {new Date().getFullYear()} {profile("first_name")} {profile("last_name")}</small>
+          <a href="#home" aria-label={t("back_to_top")} className="site-footer-top">
+            <ArrowUp size={19} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );

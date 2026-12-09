@@ -87,6 +87,14 @@
     }
   },
   "contact": {
+    "availability": "Open to",
+    "full_time": "Full-time work",
+    "freelance": "Freelance",
+    "collaboration": "Collaboration",
+    "kyiv_time": "Local time in Kyiv",
+    "socials": "Social links",
+    "back_to_top": "Back to top",
+    "copy_error": "Could not copy the email address",
     "title": "Let's talk",
     "description": "Open to freelance, full-time roles, and interesting collaborations.",
     "download_resume": "View my resume",

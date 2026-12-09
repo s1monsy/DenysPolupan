@@ -3,7 +3,6 @@ import { routing } from "@/i18n/routing";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { ContactSection } from "@/components/sections/ContactSection";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -22,7 +21,6 @@ export default async function Page({ params }: Props) {
       <HeroSection />
       <ProjectsSection />
       <AboutSection />
-      <ContactSection />
     </>
   );
 }
