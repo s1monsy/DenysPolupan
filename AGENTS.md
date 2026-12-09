@@ -39,7 +39,8 @@ Always answer in Ukrainian. Comments in code — English.
 ## Styling
 
 - Tailwind CSS 4 — єдина система стилів. `src/app/globals.css` — єдина точка входу, яку підключає `src/app/[locale]/layout.tsx`.
-- Токени, спільні правила й стилі секцій записуй у `globals.css` або в окремі CSS-файли, які підключаються через `@import` у `globals.css`. Усі ці файли обробляє Tailwind. Для поділу стилів використовуй поточну CSS-збірку.
+- Спільні токени, базові правила й утиліти зберігай у `src/app/globals.css`. Стилі секцій зберігай у `src/styles/sections/` (`hero.css`, `projects.css`, `about.css`), а стилі шапки й футера — у `src/styles/layout/` (`header.css`, `footer.css`). Додавай файл разом із першим блоком, який використовує його стилі.
+- Підключай кожен файл у верхній частині `globals.css` після `@import "tailwindcss"`, наприклад `@import "../styles/sections/hero.css" layer(components);`. Усі правила проходять через поточну збірку Tailwind.
 - Для простих правил у JSX використовуй Tailwind-утиліти. Довгі чи повторювані набори утиліт і специфічні стилі секцій винось у глобальну таблицю стилів та підключай через короткі імена з префіксом секції, наприклад `hero-title`. Для токенів, шарів і композиції утиліт використовуй `@theme`, `@layer`, `@utility` та `@apply` за потреби.
 - Для стилів інтерфейсу не використовуй CSS Modules, `styled-components`, інші CSS-in-JS бібліотеки, теги `<style>` чи JSX-проп `style`. Компоненти не імпортують власні таблиці стилів.
 

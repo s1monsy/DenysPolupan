@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/sections/hero.css" layer(components);
 
 /* ── Design Tokens ───────────────────────────────────────── */
 :root {
@@ -69,8 +70,6 @@
   --color-accent-light: var(--accent-light);
   --color-border: var(--border);
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
 
   --spacing-nav: 64px;
 
@@ -129,6 +128,11 @@
   --animate-marquee-reverse: marquee-reverse 25s linear infinite;
 }
 
+@theme inline {
+  --font-display: var(--font-onest, system-ui), sans-serif;
+  --font-body: var(--font-onest, system-ui), sans-serif;
+}
+
 /* ── Dark Mode Variant ───────────────────────────────────── */
 @variant dark (&:where(.dark, .dark *));
 
@@ -156,7 +160,7 @@
   body {
     background: var(--bg);
     color: var(--fg);
-    font-family: var(--font-body);
+    @apply font-body;
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -191,7 +195,7 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    @apply font-display;
     font-weight: 300;
     letter-spacing: -0.03em;
     line-height: 1.08;

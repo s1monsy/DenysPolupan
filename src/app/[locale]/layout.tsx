@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -11,18 +11,9 @@ import "../globals.css";
 
 export { generateMetadata } from "./metadata";
 
-const cormorantGaramond = Cormorant_Garamond({
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-onest",
   display: "swap",
 });
 
@@ -42,7 +33,7 @@ export default async function Layout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${dmSans.variable} ${cormorantGaramond.variable} flex flex-col min-h-screen`}>
+      <body className={`${onest.variable} flex flex-col min-h-screen`}>
         <Script
           id="theme-init"
           strategy="beforeInteractive"
