@@ -48,18 +48,21 @@ export function ContactEmailAction({
     }
   }
 
+  const copied = status === "copied";
+  const feedbackClass = copied ? "site-footer-copy-feedback" : status === "error" ? "site-footer-copy-error" : "sr-only";
+
   return (
-    <div>
+    <div className="site-footer-email">
       <div className="site-footer-email-row">
         <a href={`mailto:${email}`}>{email}</a>
         <Button variant="studio" size="icon" onClick={handleCopy} aria-label={copyLabel}
-          title={status === "copied" ? copiedLabel : copyLabel}
-          className="site-footer-copy" data-copied={status === "copied"}>
-          {status === "copied" ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+          title={copied ? undefined : copyLabel}
+          className="site-footer-copy" data-copied={copied}>
+          {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
         </Button>
       </div>
-      <p role="status" className={status === "error" ? "site-footer-copy-error" : "sr-only"}>
-        {status === "copied" ? copiedLabel : status === "error" ? errorLabel : ""}
+      <p role="status" className={feedbackClass}>
+        {copied ? copiedLabel : status === "error" ? errorLabel : ""}
       </p>
     </div>
   );

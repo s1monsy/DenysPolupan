@@ -113,6 +113,14 @@
   color: var(--footer-button-ink);
 }
 
+.site-footer-email { @apply relative; }
+
+.site-footer-copy-feedback {
+  @apply pointer-events-none absolute right-0 bottom-full z-10 mb-2 max-w-full rounded-md px-3 py-1.5 text-sm font-semibold;
+  background: var(--footer-button);
+  color: var(--footer-button-ink);
+}
+
 .site-footer-copy-error { @apply mt-2 text-sm; }
 .site-footer-actions { @apply flex-wrap; }
 
