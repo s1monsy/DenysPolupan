@@ -13,6 +13,7 @@ export async function generateMetadata({
   const fullTitle = `${siteConfig.name} — ${t("title")}`;
 
   return {
+    metadataBase: new URL(siteConfig.url),
     title: {
       default: fullTitle,
       template: `%s — ${siteConfig.name}`,

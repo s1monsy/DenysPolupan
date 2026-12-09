@@ -1,3 +1,5 @@
+import { Monogram } from "@/components/ui/icons/Monogram";
+
 interface OpenGraphCardProps {
   name: string;
   role: string;
@@ -5,70 +7,44 @@ interface OpenGraphCardProps {
 }
 
 export function OpenGraphCard({ name, role, host }: OpenGraphCardProps) {
+  const [firstName, ...rest] = name.split(" ");
+  const lastName = rest.join(" ");
+
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: "80px",
-        backgroundColor: "#faf9f7",
-        fontFamily: "Georgia, serif",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "76px",
+        backgroundColor: "#2d43cf",
+        backgroundImage: "linear-gradient(125deg, #242fa9 0%, #4056d9 65%, #2d43cf 100%)",
+        color: "#f8faff",
       }}
     >
-      {/* grid lines */}
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 96, lineHeight: 1.02, fontWeight: 700, letterSpacing: -3 }}>
+          <span>{firstName}</span>
+          <span>{lastName}</span>
+        </div>
+        <span style={{ marginTop: 26, color: "#d9ee7e", fontSize: 34, fontWeight: 700 }}>{role}</span>
+        <span style={{ marginTop: 28, color: "#e1e8ff", fontSize: 24 }}>{host}</span>
+      </div>
       <div
         style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage:
-            "linear-gradient(oklch(88% 0.008 85) 1px, transparent 1px), linear-gradient(90deg, oklch(88% 0.008 85) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-          opacity: 0.6,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+          width: 350,
+          height: 420,
+          borderRadius: "175px 175px 36px 36px",
+          backgroundColor: "#192751",
         }}
-      />
-
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px", position: "relative" }}>
-        {/* accent line */}
-        <div style={{ width: "48px", height: "2px", backgroundColor: "#c47d2e" }} />
-
-        <div
-          style={{
-            fontSize: "80px",
-            fontWeight: 300,
-            color: "#1a1a2e",
-            lineHeight: 1,
-            letterSpacing: "-2px",
-          }}
-        >
-          {name}
-        </div>
-
-        <div
-          style={{
-            fontSize: "28px",
-            color: "#c47d2e",
-            fontFamily: "system-ui, sans-serif",
-            fontWeight: 400,
-            letterSpacing: "4px",
-            textTransform: "uppercase",
-          }}
-        >
-          {role}
-        </div>
-
-        <div
-          style={{
-            marginTop: "32px",
-            fontSize: "18px",
-            color: "#888",
-            fontFamily: "system-ui, sans-serif",
-          }}
-        >
-          {host}
-        </div>
+      >
+        <Monogram width={234} height={133} fill="#d9ee7e" />
       </div>
     </div>
   );
