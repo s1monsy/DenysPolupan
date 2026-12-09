@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SwarmText } from "@/components/ui/swarm/SwarmText";
 
 const formatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Kyiv",
@@ -25,5 +26,10 @@ function readServerTime() {
 export function KyivClock() {
   const time = useSyncExternalStore(subscribe, readTime, readServerTime);
 
-  return <time aria-labelledby="footer-clock-label" dateTime={time ?? undefined}>{time ?? "–:–"}</time>;
+  return (
+    <time aria-labelledby="footer-clock-label" dateTime={time ?? undefined}>
+      <span className="swarm-fallback">{time ?? "–:–"}</span>
+      <SwarmText kind="clock" text={time ?? ""} />
+    </time>
+  );
 }

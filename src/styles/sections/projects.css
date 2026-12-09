@@ -46,14 +46,18 @@
 }
 
 .projects-filter button {
-  @apply min-h-10 rounded-full px-3 text-sm font-semibold;
+  @apply relative isolate min-h-10 rounded-full px-3 text-sm font-semibold;
 
   color: var(--projects-muted);
 }
 
 .projects-filter button[aria-pressed="true"] {
-  background: var(--projects-active);
   color: var(--projects-active-ink);
+}
+
+.projects-filter-indicator {
+  @apply absolute inset-0 -z-10 rounded-full;
+  background: var(--projects-active);
 }
 
 .projects-grid {

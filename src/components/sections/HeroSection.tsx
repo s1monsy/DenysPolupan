@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { div as MotionDiv, h1 as MotionH1 } from "framer-motion/client";
+import { div as MotionDiv, h1 as MotionH1, p as MotionP } from "framer-motion/client";
 import portrait from "../../../public/images/denys__polupan.png";
+import { HeroLight } from "./HeroLight";
 
 const entrance = {
   initial: { opacity: 0.7, y: 13 },
@@ -14,6 +15,7 @@ export function HeroSection() {
 
   return (
     <section aria-labelledby="intro-title" className="hero">
+      <HeroLight />
       <div className="hero-layout">
         <div className="hero-content">
           <MotionH1 {...entrance} id="intro-title" className="hero-title">
@@ -21,8 +23,8 @@ export function HeroSection() {
             <br />
             {t("last_name")}
           </MotionH1>
-          <p className="hero-role">{t("role")}</p>
-          <p className="hero-introduction">
+          <MotionP {...entrance} transition={{ ...entrance.transition, delay: 0.075 }} className="hero-role">{t("role")}</MotionP>
+          <MotionP {...entrance} transition={{ ...entrance.transition, delay: 0.13 }} className="hero-introduction">
             {t.rich("introduction", {
               project: (name) => (
                 <a href="#project-1" className="hero-project-link">
@@ -30,16 +32,16 @@ export function HeroSection() {
                 </a>
               ),
             })}
-          </p>
-          <p className="hero-tagline">{t("tagline")}</p>
-          <div className="hero-actions">
+          </MotionP>
+          <MotionP {...entrance} transition={{ ...entrance.transition, delay: 0.185 }} className="hero-tagline">{t("tagline")}</MotionP>
+          <MotionDiv {...entrance} transition={{ ...entrance.transition, delay: 0.24 }} className="hero-actions">
             <a href="#projects" className="hero-projects-link">
               {t("cta_projects")}
             </a>
             <a href="#contact" className="hero-contact-link">
               {t("cta_contact")}
             </a>
-          </div>
+          </MotionDiv>
         </div>
         <MotionDiv {...entrance} className="hero-portrait-frame">
           <Image

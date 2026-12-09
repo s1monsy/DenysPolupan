@@ -5,6 +5,9 @@ import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { AboutTopics } from "./about/AboutTopics";
 import { SkillsPanel } from "./about/SkillsPanel";
+import { LocationGlobe } from "./about/LocationGlobe";
+import { ExperienceDot } from "./about/ExperienceDot";
+import { div as MotionDiv } from "framer-motion/client";
 
 const process = [
   { key: "clarify", Icon: ScanLine },
@@ -36,7 +39,7 @@ export function AboutSection() {
           <div className="about-location">
             <h3>{t("location")}</h3>
             <p>{t("country")}</p>
-            <Image src="/images/location-globe.png" alt="" width={480} height={480} sizes="(max-width: 720px) 112px, 235px" />
+            <LocationGlobe label={t("location")} />
           </div>
         </div>
 
@@ -47,10 +50,12 @@ export function AboutSection() {
           <ol>
             {process.map(({ key, Icon }, index) => (
               <li key={key}>
-                <div className="about-process-marker" aria-hidden="true">
+                <MotionDiv className="about-process-marker" aria-hidden="true"
+                  initial={{ opacity: 0.65, x: -8 }} whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.35 }} transition={{ duration: 0.48, delay: index * 0.105 }}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <Icon size={21} />
-                </div>
+                </MotionDiv>
                 <h4>{t(`process.${key}.title`)}</h4>
                 <p>{t(`process.${key}.description`)}</p>
               </li>
@@ -67,7 +72,7 @@ export function AboutSection() {
                 <li key={entry.id}>
                   <div className="about-timeline-icon" aria-hidden="true">
                     <Icon size={19} />
-                    {entry.current && <span className="about-timeline-dot" />}
+                    {entry.current && <ExperienceDot />}
                   </div>
                   <article className="about-timeline-card">
                     <div>

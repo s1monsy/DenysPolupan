@@ -69,6 +69,24 @@
   color: var(--header-ink);
 }
 
+.site-header-nav a[aria-current="location"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header-mark circle { animation: monogram-drift 7s ease-in-out infinite; }
+  .site-header-mark circle:nth-child(3n + 1) { --dot-x: 2px; --dot-y: -3px; animation-delay: -0.2s; }
+  .site-header-mark circle:nth-child(3n + 2) { --dot-x: -3px; --dot-y: 2px; animation-delay: -0.5s; }
+  .site-header-mark circle:nth-child(3n) { --dot-x: 1px; --dot-y: 3px; animation-delay: -0.7s; }
+  .site-header-theme::before { transition: translate 180ms ease-out; }
+}
+
+@keyframes monogram-drift {
+  0%, 62%, 100% { translate: 0 0; opacity: 1; }
+  79% { translate: var(--dot-x) var(--dot-y); opacity: 0.68; }
+}
+
 .site-header-controls {
   @apply flex justify-self-end gap-2;
 }

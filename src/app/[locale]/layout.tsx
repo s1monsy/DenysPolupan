@@ -7,6 +7,7 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/layout/RevealObserver";
+import { SwarmProvider } from "@/components/ui/swarm/SwarmProvider";
 import "../globals.css";
 
 export { generateMetadata } from "./metadata";
@@ -40,10 +41,12 @@ export default async function Layout({ children, params }: Props) {
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <RevealObserver />
-          <Header />
-          <main id="home" className="flex-1">{children}</main>
-          <Footer />
+          <SwarmProvider>
+            <RevealObserver />
+            <Header />
+            <main id="home" className="flex-1">{children}</main>
+            <Footer />
+          </SwarmProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -4,6 +4,7 @@
 @import "../styles/sections/hero.css" layer(components);
 @import "../styles/sections/projects.css" layer(components);
 @import "../styles/sections/about.css" layer(components);
+@import "../styles/motion.css" layer(components);
 
 /* ── Design Tokens ───────────────────────────────────────── */
 :root {

@@ -194,6 +194,32 @@
   border-color: #465219;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .about-timeline-dot[data-entered="true"]::after {
+    @apply absolute -inset-px rounded-full border;
+    content: "";
+    border-color: #647321;
+    animation: experience-pulse 850ms ease-out both;
+  }
+
+  .about-topic-panel p { animation: about-topic-enter 220ms ease-out both; }
+  .about-timeline-visual img { transition: transform 0.4s ease; }
+  .about-timeline-card:hover img { transform: scale(1.05); }
+}
+
+@keyframes experience-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.65); opacity: 0; }
+}
+
+@keyframes about-topic-enter {
+  from { transform: translateY(4px); opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-process-marker { opacity: 1 !important; transform: none !important; }
+}
+
 .about-timeline-card {
   @apply grid gap-5 rounded-lg border p-5;
   grid-template-columns: minmax(0, 1fr) clamp(125px, 17vw, 210px);
@@ -224,6 +250,6 @@
   .about-process ol,
   .about-timeline-card { grid-template-columns: minmax(0, 1fr); }
   .about-location { grid-template-columns: minmax(0, 1fr) 112px; align-items: center; }
-  .about-location img { grid-area: 1 / 2 / span 2; }
+  .about-globe { grid-area: 1 / 2 / span 2; }
   .about-timeline-visual { width: min(100%, 240px); }
 }

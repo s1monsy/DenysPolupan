@@ -26,7 +26,7 @@ export function AboutTopics() {
         ))}
       </div>
       <div id="about-topic-panel" className="about-topic-panel" aria-live="polite">
-        <p>{t(topics[selected].copy)}</p>
+        <p key={selected}>{t(topics[selected].copy)}</p>
       </div>
     </div>
   );

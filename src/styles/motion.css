@@ -1,0 +1,52 @@
+.shared-swarm {
+  @apply pointer-events-none fixed inset-0 h-full w-full;
+  z-index: 2;
+}
+
+.swarm-anchor {
+  @apply pointer-events-none absolute;
+}
+
+.about-stack-preview,
+.site-footer-clock time {
+  @apply relative;
+}
+
+.swarm-stack,
+.swarm-clock {
+  @apply top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2;
+}
+
+.swarm-stack {
+  max-width: 780px;
+  aspect-ratio: 780 / 220;
+}
+
+.swarm-clock {
+  @apply left-0 translate-x-0;
+  max-width: 350px;
+  aspect-ratio: 350 / 122;
+}
+
+.about-globe {
+  @apply relative mx-auto w-full max-w-[235px];
+  aspect-ratio: 1;
+}
+
+.about-globe:has([data-swarm-ready]) {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.about-globe:active:has([data-swarm-ready]) { cursor: grabbing; }
+.about-globe img { @apply pointer-events-none select-none; }
+.swarm-globe { @apply inset-0; }
+
+:has(> .swarm-anchor[data-swarm-ready]) > .swarm-fallback { opacity: 0; }
+:root:has(.shared-swarm) .hero::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  .shared-swarm { display: none; }
+  :has(> .swarm-anchor[data-swarm-ready]) > .swarm-fallback { opacity: 1; }
+}

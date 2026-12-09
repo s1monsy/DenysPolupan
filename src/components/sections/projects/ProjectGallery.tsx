@@ -1,13 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Project } from "@/lib/types/project";
 
 const filters = ["all", "commercial", "pet"] as const;
 type Filter = (typeof filters)[number];
+
+const slide = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * 48, scale: 0.97 }),
+  present: { opacity: 1, x: 0, scale: 1 },
+  leave: (direction: number) => ({ opacity: 0, x: direction * -30, scale: 1.03 }),
+};
 
 interface ProjectGalleryProps {
   projects: Project[];
@@ -18,7 +24,9 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedId, setSelectedId] = useState<string>();
   const [pendingAnchor, setPendingAnchor] = useState<string>();
+  const [direction, setDirection] = useState(1);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const visible = useMemo(() => projects.filter((project) => filter === "all" || project.category === filter), [projects, filter]);
 
   useEffect(() => {
     function selectFromHash() {
@@ -44,13 +52,42 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
     return () => cancelAnimationFrame(frame);
   }, [pendingAnchor]);
 
-  const visible = projects.filter((project) => filter === "all" || project.category === filter);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 900px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)");
+    if (!visible.length) return;
+    const headings = visible.map((project) => document.getElementById(project.id)?.querySelector("h3"));
+    let previous = 0;
+    let frame = 0;
+
+    function sync() {
+      frame = 0;
+      const index = Math.max(0, headings.findLastIndex((heading) => heading && heading.getBoundingClientRect().top <= 145));
+      if (index === previous || !desktop.matches) return;
+      setDirection(index > previous ? 1 : -1);
+      setSelectedId(visible[index].id);
+      previous = index;
+    }
+
+    function schedule() {
+      if (desktop.matches && !frame) frame = requestAnimationFrame(sync);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    desktop.addEventListener("change", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      desktop.removeEventListener("change", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [visible]);
+
   const selected = visible.find((project) => project.id === selectedId) ?? visible[0];
   if (!selected) return null;
   const position = visible.indexOf(selected);
 
-  function selectAdjacent(direction: number) {
-    const next = visible[(position + direction + visible.length) % visible.length];
+  function selectAdjacent(step: number) {
+    const next = visible[(position + step + visible.length) % visible.length];
+    setDirection(step);
     setSelectedId(next.id);
   }
 
@@ -65,6 +102,7 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
             }
             setFilter(value);
           }}>
+            {value === filter && <motion.span className="projects-filter-indicator" layoutId="studio-project-filter" aria-hidden="true" />}
             {t(value)}
           </button>
         ))}
@@ -87,13 +125,16 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
                 if (Math.abs(x) >= 55 && Math.abs(x) > Math.abs(y)) selectAdjacent(x < 0 ? 1 : -1);
               }}
             >
-              <AnimatePresence initial={false}>
+              <AnimatePresence initial={false} custom={direction}>
                 <motion.div
                   key={selected.id}
                   className="projects-picture"
-                  initial={{ opacity: 0.5, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.26 }}
+                  custom={direction}
+                  variants={slide}
+                  initial="enter"
+                  animate="present"
+                  exit="leave"
+                  transition={{ duration: 0.36, ease: [0.2, 0.75, 0.25, 1] }}
                 >
                   <Image src={selected.imageUrl} alt={selected.title} fill sizes="(max-width: 899px) 100vw, 60vw" />
                 </motion.div>
@@ -105,8 +146,11 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
             <a href={`#${selected.id}`}>{t("read")}</a>
           </div>
           <div className="projects-thumbnails" role="group" aria-label={t("gallery")}>
-            {visible.map((project) => (
-              <button key={project.id} type="button" aria-pressed={project.id === selected.id} onClick={() => setSelectedId(project.id)}>
+            {visible.map((project, index) => (
+              <button key={project.id} type="button" aria-pressed={project.id === selected.id} onClick={() => {
+                setDirection(index >= position ? 1 : -1);
+                setSelectedId(project.id);
+              }}>
                 {project.imageUrl && (
                   <span className="projects-thumbnail">
                     <Image src={project.imageUrl} alt="" fill sizes="(max-width: 899px) 33vw, 20vw" />

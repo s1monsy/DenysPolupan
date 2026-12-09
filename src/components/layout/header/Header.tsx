@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { LangSelect } from "./LangSelect";
 import { ThemeToggle } from "./ThemeToggle";
+import { HeaderNavigation } from "./HeaderNavigation";
 
-const navigation = ["projects", "about", "contact"] as const;
 const monogram = [
   "1111000011110",
   "1000100010001",
@@ -29,11 +29,7 @@ export function Header() {
             )}
           </svg>
         </a>
-        <nav className="site-header-nav" aria-label={t("navigation")}>
-          {navigation.map((section) => (
-            <a key={section} href={`#${section}`}>{t(section)}</a>
-          ))}
-        </nav>
+        <HeaderNavigation />
         <div className="site-header-controls">
           <LangSelect />
           <ThemeToggle />
