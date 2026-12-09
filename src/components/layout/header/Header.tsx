@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getPathname } from "@/i18n/routing";
 import { LangSelect } from "./LangSelect";
 import { ThemeToggle } from "./ThemeToggle";
 import { HeaderNavigation } from "./HeaderNavigation";
@@ -14,11 +15,13 @@ const monogram = [
 
 export function Header() {
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const homePath = getPathname({ href: "/", locale });
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <a href="#home" className="site-header-mark" data-holiday-dock aria-label={t("home")}>
+        <a href={`${homePath}#home`} className="site-header-mark" data-holiday-dock aria-label={t("home")}>
           <svg viewBox="0 0 60 34" fill="currentColor" aria-hidden="true">
             {monogram.flatMap((row, y) =>
               [...row].map((dot, x) =>
