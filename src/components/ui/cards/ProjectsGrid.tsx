@@ -31,7 +31,11 @@ export function ProjectsGrid({
     <div className="flex flex-col gap-8 lg:gap-[50px]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {visible.map((project, i) => (
-          <div key={project.id} className={visible.length % 2 !== 0 && i === visible.length - 1 ? "lg:col-span-2 lg:w-1/2 lg:mx-auto" : ""}>
+          <div
+            key={project.id}
+            id={project.id}
+            className={`scroll-mt-24 ${visible.length % 2 !== 0 && i === visible.length - 1 ? "lg:col-span-2 lg:w-1/2 lg:mx-auto" : ""}`}
+          >
             <ProjectCard
               project={project}
               githubLabel={githubLabel}

@@ -7,7 +7,10 @@
     "contact": "Контакти"
   },
   "hero": {
-    "role": "Frontend Developer",
+    "first_name": "Денис",
+    "last_name": "Полупан",
+    "role": "Фронтенд-розробник",
+    "introduction": "Працюю з React, Next.js і TypeScript. Зараз працюю над <project>Threedly</project>, маркетплейсом 3D-моделей.",
     "tagline": "Я створюю продумані цифрові досвіди — швидкі, доступні та елегантні.",
     "cta_projects": "Переглянути проєкти",
     "cta_contact": "Зв'язатися"

@@ -12,7 +12,7 @@ Always answer in Ukrainian. Comments in code — English.
 - TypeScript 5
 - Tailwind CSS 4
 - Framer Motion (анімації)
-- next-intl 4.9.1 (i18n — uk, en, pl)
+- next-intl 4.9.1 (українська `/ua` за замовчуванням, англійська `/en`)
 - ESLint 9
 - Deploy: Vercel
 
@@ -54,9 +54,8 @@ src/
 │   ├── utils.ts
 │   └── types/           # index.ts, site.ts, project.ts, skill.ts, experience.ts, nav.ts
 ├── messages/
-│   ├── uk.json          # default
-│   ├── en.json
-│   └── pl.json
+│   ├── ua.json          # default
+│   └── en.json
 └── proxy.ts             # Next.js 16 замінив middleware.ts на proxy.ts
 
 public/

@@ -25,7 +25,6 @@ export async function generateMetadata({
       languages: {
         "uk-UA": `${siteConfig.url}/ua`,
         "en": `${siteConfig.url}/en`,
-        "pl": `${siteConfig.url}/pl`,
         "x-default": `${siteConfig.url}/ua`,
       },
     },

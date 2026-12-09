@@ -12,65 +12,36 @@ Always answer in Ukrainian. Comments in code — English.
 - TypeScript 5
 - Tailwind CSS 4
 - Framer Motion (анімації)
-- next-intl 4.9.1 (i18n — uk, en, pl)
+- next-intl 4.9.1 (українська `/ua` за замовчуванням, англійська `/en`)
 - ESLint 9
 - Deploy: Vercel
 
 ## Structure
 
-src/
-├── app/
-│   ├── globals.css
-│   └── [locale]/
-│       ├── layout.tsx
-│       └── page.tsx
-├── components/
-│   ├── layout/
-│   │   ├── header/      # Header, HeaderClient, LangSelect, ThemeToggle
-│   │   ├── Footer.tsx
-│   │   ├── ThemeScript.tsx
-│   │   ├── RevealObserver.tsx
-│   │   └── MobileNav.tsx
-│   ├── sections/        # HeroSection, AboutSection, ProjectsSection, SkillsSection, ContactSection
-│   └── ui/
-│       ├── cards/       # ProjectCard, ProjectsGrid, ExperienceCard, ExperienceGrid
-│       ├── icons/       # ArrowIcon, ArrowUpRightIcon, ChevronIcon, GitHubIcon, та ін.
-│       ├── GridBackground.tsx
-│       ├── Marquee.tsx
-│       ├── SectionHeading.tsx
-│       ├── ShowMoreButton.tsx
-│       ├── StatItem.tsx
-│       └── StatusDot.tsx
-├── config/
-│   └── site.config.ts
-├── data/
-│   ├── projects.ts
-│   ├── skills.ts
-│   └── experience.ts
-├── i18n/
-│   ├── routing.ts
-│   └── request.ts
-├── lib/
-│   ├── utils.ts
-│   └── types/           # index.ts, site.ts, project.ts, skill.ts, experience.ts, nav.ts
-├── messages/
-│   ├── uk.json          # default
-│   ├── en.json
-│   └── pl.json
-└── proxy.ts             # Next.js 16 замінив middleware.ts на proxy.ts
+Цільова структура для макета Studio. Перенось блоки до неї поступово. `layout.tsx` збирає шапку, основний вміст і футер. `page.tsx` збирає вступ, проєкти та блок «Про мене й досвід» саме в цьому порядку.
 
-public/
-├── images/
-└── icons/
+- `src/app/[locale]/` містить маршрут, layout і метадані. `src/app/globals.css` об’єднує стилі.
+- `src/components/layout/` містить шапку з монограмою DP, навігацією, перемикачами мови й теми, а також футер із контактами, резюме та годинником.
+- `src/components/sections/` містить `HeroSection`, `ProjectsSection` із галереєю й фільтрами та `AboutSection` зі стеком, глобусом і хронологією досвіду. Групуй підкомпоненти поруч із секцією, якщо вони потрібні лише їй.
+- `src/components/ui/` містить спільні компоненти й іконки. Під час перенесення рою винеси його в спільний компонент для стека, глобуса й годинника.
+- `src/data/` містить дані проєктів, навичок і досвіду, `src/config/` — налаштування сайту, `src/lib/` — типи й допоміжну логіку.
+- `src/i18n/` визначає маршрути локалей і завантажує переклади з `src/messages/ua.json` та `src/messages/en.json`.
+- `public/` містить статичні ресурси, зокрема зображення й резюме.
 
 ## Code Rules
 
 - Тільки TypeScript, заборонено `any`
 - Компоненти — функціональні з typed props interface
 - Named exports для всіх компонентів
-- Tailwind тільки для стилів, без inline styles
 - Framer Motion тільки для анімацій
 - Питай перед встановленням нової бібліотеки
+
+## Styling
+
+- Tailwind CSS 4 — єдина система стилів. `src/app/globals.css` — єдина точка входу, яку підключає `src/app/[locale]/layout.tsx`.
+- Токени, спільні правила й стилі секцій записуй у `globals.css` або в окремі CSS-файли, які підключаються через `@import` у `globals.css`. Усі ці файли обробляє Tailwind. Для поділу стилів використовуй поточну CSS-збірку.
+- Для простих правил у JSX використовуй Tailwind-утиліти. Довгі чи повторювані набори утиліт і специфічні стилі секцій винось у глобальну таблицю стилів та підключай через короткі імена з префіксом секції, наприклад `hero-title`. Для токенів, шарів і композиції утиліт використовуй `@theme`, `@layer`, `@utility` та `@apply` за потреби.
+- Для стилів інтерфейсу не використовуй CSS Modules, `styled-components`, інші CSS-in-JS бібліотеки, теги `<style>` чи JSX-проп `style`. Компоненти не імпортують власні таблиці стилів.
 
 ## Learning Mode
 

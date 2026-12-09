@@ -1,27 +1,27 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useLocale } from "next-intl";
-import { useRouter, usePathname } from "@/i18n/routing";
+import { hasLocale, useLocale } from "next-intl";
+import { routing, useRouter, usePathname } from "@/i18n/routing";
 import { ChevronIcon } from "@/components/ui/icons";
 
-const locales = ["ua", "en", "pl"] as const;
+const { locales, defaultLocale } = routing;
+type Locale = (typeof locales)[number];
 
-const flags: Record<string, string> = {
+const flags: Record<Locale, string> = {
   ua: "🇺🇦",
   en: "🇬🇧",
-  pl: "🇵🇱",
 };
 
-const labels: Record<string, Record<string, string>> = {
-  ua: { ua: "Українська", en: "Англійська", pl: "Польська" },
-  en: { ua: "Ukrainian", en: "English", pl: "Polish" },
-  pl: { ua: "Ukraiński", en: "Angielski", pl: "Polski" },
+const labels: Record<Locale, Record<Locale, string>> = {
+  ua: { ua: "Українська", en: "Англійська" },
+  en: { ua: "Ukrainian", en: "English" },
 };
 
 export function LangSelect() {
   const [open, setOpen] = useState(false);
-  const currentLocale = useLocale();
+  const locale = useLocale();
+  const currentLocale = hasLocale(locales, locale) ? locale : defaultLocale;
   const router = useRouter();
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export function LangSelect() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleSelect = (code: string) => {
+  const handleSelect = (code: Locale) => {
     router.replace(pathname, { locale: code });
     setOpen(false);
   };
@@ -50,7 +50,7 @@ export function LangSelect() {
         {/* Mobile: flag only */}
         <span className="text-base leading-none lg:hidden">{flags[currentLocale]}</span>
         {/* Desktop: text label */}
-        <span className="hidden lg:inline">{labels[currentLocale]?.[currentLocale] ?? currentLocale}</span>
+        <span className="hidden lg:inline">{labels[currentLocale][currentLocale]}</span>
         <ChevronIcon open={open} />
       </button>
 
@@ -69,7 +69,7 @@ export function LangSelect() {
                 {/* Mobile: flag only */}
                 <span className="text-base leading-none lg:hidden">{flags[code]}</span>
                 {/* Desktop: text label */}
-                <span className="hidden lg:inline text-[13px] font-medium">{labels[currentLocale]?.[code] ?? code}</span>
+                <span className="hidden lg:inline text-[13px] font-medium">{labels[currentLocale][code]}</span>
               </button>
             </li>
           ))}

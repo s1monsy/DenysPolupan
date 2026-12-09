@@ -7,7 +7,10 @@
     "contact": "Contact"
   },
   "hero": {
+    "first_name": "Denys",
+    "last_name": "Polupan",
     "role": "Frontend Developer",
+    "introduction": "I work with React, Next.js and TypeScript. I’m currently working on <project>Threedly</project>, a 3D model marketplace.",
     "tagline": "I build thoughtful digital experiences — fast, accessible, and quietly elegant.",
     "cta_projects": "View Projects",
     "cta_contact": "Get in Touch"

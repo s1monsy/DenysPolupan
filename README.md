@@ -11,7 +11,7 @@ Personal developer portfolio with multilingual support.
 - **TypeScript 5**
 - **Tailwind CSS 4**
 - **Framer Motion** — animations
-- **next-intl 4** — i18n (Ukrainian, English, Polish)
+- **next-intl 4** — Ukrainian and English localization
 - **Vercel** — deployment
 
 ## Getting Started
@@ -56,13 +56,12 @@ src/
 │   └── types/
 └── messages/
     ├── ua.json
-    ├── en.json
-    └── pl.json
+    └── en.json
 ```
 
 ## Localization
 
-Default locale is Ukrainian (`/ua`). Supported: `ua`, `en`, `pl`.
+Ukrainian (`/ua`) is the default locale. English is available at `/en`.
 
 ## Customization
 

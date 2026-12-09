@@ -1,0 +1,207 @@
+@reference "../../app/globals.css";
+
+.section {
+  @apply relative isolate flex min-h-svh overflow-clip;
+
+  --hero-accent: #d9ee7e;
+  --hero-accent-ink: #222d1b;
+
+  background-color: #2d43cf;
+  color: #f8faff;
+}
+
+.section::selection,
+.section *::selection {
+  background-color: var(--hero-accent);
+  color: var(--hero-accent-ink);
+}
+
+.section::before,
+.section::after {
+  @apply pointer-events-none absolute -z-10;
+
+  content: "";
+}
+
+.section::before {
+  inset: -20%;
+  background-image:
+    radial-gradient(ellipse at 61% 60%, #687ff2 0%, transparent 57%),
+    radial-gradient(ellipse at 28% 24%, #202ca7 0%, transparent 52%);
+  opacity: 0.55;
+}
+
+.section::after {
+  inset: 0;
+  background-image: radial-gradient(circle, #bfd1ff 1px, transparent 1.6px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(111deg, #000 0%, transparent 43%, #000 100%);
+  opacity: 0.3;
+}
+
+.layout {
+  @apply mx-auto grid items-center pt-28 pb-16;
+
+  width: calc(100% - 6rem);
+  max-width: 1320px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 7.5rem);
+}
+
+.title {
+  font-family: inherit;
+  font-size: clamp(3.5625rem, 8.05vw, 6rem);
+  font-weight: 820;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+}
+
+.role {
+  margin-top: 23px;
+  color: var(--hero-accent);
+  font-size: clamp(1.0625rem, 1.7vw, 1.375rem);
+  font-weight: 720;
+}
+
+.introduction {
+  max-width: 46ch;
+  margin-top: 9px;
+  color: #f2f5ff;
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+}
+
+.tagline {
+  @apply mt-2;
+
+  max-width: 58ch;
+  color: #e1e8ff;
+  font-size: 0.95rem;
+}
+
+.actions {
+  @apply flex flex-wrap items-center gap-x-5;
+
+  margin-top: 26px;
+  row-gap: 11px;
+}
+
+.projectsLink,
+.contactLink {
+  @apply inline-flex items-center;
+}
+
+.projectsLink {
+  @apply px-4 py-2.5 font-bold transition-[filter,translate];
+
+  min-height: 45px;
+  border-radius: 4px;
+  background-color: var(--hero-accent);
+  color: var(--hero-accent-ink);
+}
+
+.projectLink,
+.contactLink {
+  @apply underline underline-offset-4;
+}
+
+.projectLink {
+  font-weight: 680;
+}
+
+.contactLink {
+  @apply min-h-11;
+}
+
+.section a:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+.portraitFrame {
+  @apply ml-auto w-full;
+
+  max-width: 365px;
+}
+
+.portrait {
+  @apply aspect-5/6 w-full object-cover;
+
+  border-radius: 49% 49% 12% 12% / 36% 36% 8% 8%;
+  object-position: center 35%;
+}
+
+@media (hover: hover) {
+  .projectsLink:hover {
+    filter: brightness(1.08);
+  }
+
+  .contactLink:hover {
+    color: var(--hero-accent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projectsLink:hover {
+    translate: 0 -0.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .portraitFrame {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (width < 900px) {
+  .layout {
+    width: calc(100% - 3.375rem);
+  }
+}
+
+@media (width < 680px) {
+  .layout {
+    @apply content-center gap-y-2.5 pt-24 pb-12;
+
+    width: calc(100% - 2rem);
+    grid-template-columns: minmax(0, 1fr) minmax(4.875rem, 29%);
+    column-gap: 15px;
+  }
+
+  .copy {
+    display: contents;
+  }
+
+  .title {
+    grid-area: 1 / 1;
+    font-size: clamp(2.125rem, 10vw, 3.5rem);
+  }
+
+  .role {
+    grid-area: 2 / 1;
+    margin-top: 0;
+  }
+
+  .introduction,
+  .tagline,
+  .actions {
+    grid-column: 1 / -1;
+  }
+
+  .introduction {
+    @apply mt-3;
+  }
+
+  .tagline {
+    margin-top: 0;
+  }
+
+  .actions {
+    @apply mt-2.5 gap-x-3;
+  }
+
+  .portraitFrame {
+    grid-area: 1 / 2 / span 2;
+  }
+}
