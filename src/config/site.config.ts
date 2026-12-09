@@ -5,7 +5,7 @@ export const showHolidayDecoration = true;
 export const siteConfig: SiteConfig = {
   name: "Денис Полупан",
   url: "https://denys-polupan.vercel.app",
-  role: "Frontend Developer",
+  role: "Fullstack Developer",
   email: "polupan2004denis@gmail.com",
   resumeUrl: "https://xw6jpyujlwimijzi.public.blob.vercel-storage.com/denys_polupan_frontend.pdf",
   locationCountry: "UA",

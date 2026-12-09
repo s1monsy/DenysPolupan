@@ -1,17 +1,37 @@
 import type { Skill, SkillCategory } from "@/lib/types/skill";
 
-export const skillCategories = ["frontend", "backend", "tools"] as const satisfies readonly SkillCategory[];
+export const skillCategories = ["frontend", "backend", "tools", "ai"] as const satisfies readonly SkillCategory[];
 
 export const skills: Skill[] = [
-  { name: "HTML", category: "frontend" },
-  { name: "CSS", category: "frontend" },
+  { name: "HTML5", category: "frontend" },
+  { name: "CSS3", category: "frontend" },
   { name: "JavaScript", category: "frontend" },
   { name: "TypeScript", category: "frontend" },
   { name: "React", category: "frontend" },
   { name: "Next.js", category: "frontend" },
+  { name: "Redux", category: "frontend" },
+  { name: "React Query", category: "frontend" },
   { name: "Tailwind CSS", category: "frontend" },
+  { name: "shadcn/ui", category: "frontend" },
   { name: "Framer Motion", category: "frontend" },
+  { name: "Styled Components", category: "frontend" },
+  { name: "Sass", category: "frontend" },
+  { name: "BEM", category: "frontend" },
   { name: "Node.js", category: "backend" },
+  { name: "NestJS", category: "backend" },
+  { name: "Express", category: "backend" },
+  { name: "Python", category: "backend" },
+  { name: "Zod", category: "backend" },
+  { name: "Supabase", category: "backend" },
+  { name: "MySQL", category: "backend" },
+  { name: "MongoDB", category: "backend" },
   { name: "Git", category: "tools" },
+  { name: "GitHub", category: "tools" },
+  { name: "Docker", category: "tools" },
+  { name: "Vercel", category: "tools" },
+  { name: "Netlify", category: "tools" },
   { name: "Figma", category: "tools" },
+  { name: "OpenAI Codex", category: "ai" },
+  { name: "Claude", category: "ai" },
+  { name: "Cursor", category: "ai" },
 ];

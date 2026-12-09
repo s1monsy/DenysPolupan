@@ -11,7 +11,7 @@
   "hero": {
     "first_name": "Denys",
     "last_name": "Polupan",
-    "role": "Frontend Developer",
+    "role": "Fullstack Developer",
     "introduction": "I work with React, Next.js and TypeScript. I’m currently working on <project>Threedly</project>, a 3D model marketplace.",
     "tagline": "I build thoughtful digital experiences — fast, accessible, and quietly elegant.",
     "cta_projects": "View Projects",
@@ -40,7 +40,7 @@
       "build": { "title": "Build the interface", "description": "Break the work into components and check how they fit into the full flow." },
       "review": { "title": "Review the result", "description": "Run through the flow in the browser, check different screen sizes, and fix issues." }
     },
-    "p1": "Hey! I'm Denys, a frontend developer with a year of hands-on experience. I love building modern web apps using React, Next.js, and TypeScript. I care about writing clean code and creating interfaces that feel effortless for people to use.",
+    "p1": "I'm Denys, a fullstack developer. I build web apps with React, Next.js, and TypeScript, and work with server-side logic and databases. I enjoy tracing how everything fits together, from the interface to the data, and writing code that's easy to maintain.",
     "p2": "I'm always curious about new AI tools and love weaving them into my workflow — whether it's generating code or finding ways to automate the boring stuff. I'm eager to keep growing as a developer, work on projects that matter, and stay close to the latest tech that's moving the industry forward.",
     "p3": "I'm naturally curious and love digging into how things work beneath the surface. For me, technology isn't just a set of tools — it's a mindset. I like to explore new trends, experiment with ideas, and find smarter, more effective ways to build and improve things.",
     "p4": "I value open, honest communication and can easily adapt to different time zones or working styles. Whether I'm collaborating with a team or working directly with a client, my focus is always on alignment, clarity, and delivering real impact — not just ticking boxes."
@@ -49,7 +49,8 @@
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
-      "tools": "Tools"
+      "tools": "Tools",
+      "ai": "AI tools"
     }
   },
   "projects": {
@@ -113,8 +114,8 @@
     "btn": "Go home"
   },
   "meta": {
-    "title": "Frontend Developer",
-    "description": "Frontend Developer portfolio. Building modern web interfaces with React, Next.js, and TypeScript with attention to detail.",
-    "keywords": "Frontend Developer, React, Next.js, TypeScript, portfolio, web developer"
+    "title": "Fullstack Developer",
+    "description": "Fullstack developer portfolio. I build web apps with React, Next.js, and TypeScript and work with server-side logic and databases.",
+    "keywords": "Fullstack Developer, React, Next.js, TypeScript, portfolio, web developer"
   }
 }

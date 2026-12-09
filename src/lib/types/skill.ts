@@ -1,4 +1,4 @@
-export type SkillCategory = "frontend" | "backend" | "tools";
+export type SkillCategory = "frontend" | "backend" | "tools" | "ai";
 
 export interface Skill {
   name: string;
