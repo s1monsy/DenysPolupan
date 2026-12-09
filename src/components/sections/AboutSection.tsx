@@ -1,70 +1,94 @@
-"use client";
-
-import { useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowUpRight, BriefcaseBusiness, Check, GraduationCap, ScanLine, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
+import { experience } from "@/data/experience";
+import { projects } from "@/data/projects";
+import { AboutTopics } from "./about/AboutTopics";
+import { SkillsPanel } from "./about/SkillsPanel";
+
+const process = [
+  { key: "clarify", Icon: ScanLine },
+  { key: "build", Icon: Wrench },
+  { key: "review", Icon: Check },
+] as const;
 
 export function AboutSection() {
   const t = useTranslations("about");
-  const [expanded, setExpanded] = useState(false);
-  const btnRef = useRef<HTMLButtonElement>(null);
-
-  function toggle() {
-    if (expanded) {
-      setExpanded(false);
-      setTimeout(() => {
-        btnRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 0);
-    } else {
-      setExpanded(true);
-    }
-  }
+  const entries = useTranslations("experience");
+  const project = projects.find(({ id }) => id === "project-1");
+  const current = experience.find(({ current }) => current);
 
   return (
-    <section id="about" className="relative w-full">
-      <div className="absolute inset-0 bg-bg2" />
-      <div className="container relative z-10 section">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          <div className="flex flex-col gap-5 lg:gap-7">
-            <div>
-              <h2 className="reveal font-normal text-[28px] lg:text-section text-center lg:text-left">
-                {t("title")}
-              </h2>
-            </div>
-            <div className="flex flex-col gap-3 lg:gap-4">
-              <p className="reveal reveal-delay-1 leading-5">{t("p1")}</p>
-              <p className="hidden lg:block reveal reveal-delay-2 leading-5">{t("p2")}</p>
-              <p className="hidden lg:block reveal reveal-delay-3 leading-5">{t("p3")}</p>
-              <p className="hidden lg:block reveal reveal-delay-4 leading-5">{t("p4")}</p>
-              {expanded && (
-                <div className="flex flex-col gap-3 lg:hidden">
-                  <p className="leading-5">{t("p2")}</p>
-                  <p className="leading-5">{t("p3")}</p>
-                  <p className="leading-5">{t("p4")}</p>
-                </div>
-              )}
-              <ReadMoreButton
-                ref={btnRef}
-                expanded={expanded}
-                onToggle={toggle}
-                moreLabel={t("read_more")}
-                lessLabel={t("read_less")}
-              />
-            </div>
-          </div>
-          <div className="flex flex-col gap-4">
-            <div className="reveal reveal-fade relative w-full aspect-2/3 lg:aspect-3/4 rounded-md overflow-hidden">
-              <Image
-                src="/images/denys__polupan.png"
-                alt="Денис Полупан"
-                fill
-                loading="lazy"
-                className="object-cover object-[center_50%]"
-              />
-            </div>
+    <section id="about" className="about-section" aria-labelledby="about-title">
+      <div className="about-inner">
+        <h2 id="about-title">{t("title")}</h2>
+        <div className="about-grid">
+          <div className="about-intro"><p>{t("p1")}</p></div>
+          {project && current && (
+            <article className="about-current">
+              <p>{entries(`${current.id}.period`)} · {entries(`${current.id}.type`)}</p>
+              <h3>{project.title}</h3>
+              <p>{entries(`${current.id}.title`)}</p>
+              <a href={`#${project.id}`}>{t("project_link")} <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </article>
+          )}
+          <SkillsPanel />
+          <div className="about-location">
+            <h3>{t("location")}</h3>
+            <p>{t("country")}</p>
+            <Image src="/images/location-globe.png" alt="" width={480} height={480} sizes="(max-width: 720px) 112px, 235px" />
           </div>
         </div>
+
+        <AboutTopics />
+
+        <section className="about-process" aria-labelledby="process-title">
+          <h3 id="process-title">{t("process.title")}</h3>
+          <ol>
+            {process.map(({ key, Icon }, index) => (
+              <li key={key}>
+                <div className="about-process-marker" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <Icon size={21} />
+                </div>
+                <h4>{t(`process.${key}.title`)}</h4>
+                <p>{t(`process.${key}.description`)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="experience" className="about-experience" aria-labelledby="experience-title">
+          <h3 id="experience-title">{t("experience")}</h3>
+          <ol className="about-timeline">
+            {experience.map((entry) => {
+              const Icon = entry.current ? BriefcaseBusiness : GraduationCap;
+              return (
+                <li key={entry.id}>
+                  <div className="about-timeline-icon" aria-hidden="true">
+                    <Icon size={19} />
+                    {entry.current && <span className="about-timeline-dot" />}
+                  </div>
+                  <article className="about-timeline-card">
+                    <div>
+                      <h4>{entries(`${entry.id}.title`)}</h4>
+                      <p className="about-timeline-meta">{entries(`${entry.id}.company`)}</p>
+                      <p className="about-timeline-meta">{entries(`${entry.id}.period`)} · {entries(`${entry.id}.type`)}</p>
+                      <p>{entries(`${entry.id}.description`)}</p>
+                    </div>
+                    <div className="about-timeline-visual" aria-hidden="true">
+                      {entry.current && project?.imageUrl ? (
+                        <Image src={project.imageUrl} alt="" fill sizes="(max-width: 720px) 240px, 210px" />
+                      ) : (
+                        <Icon size={44} strokeWidth={1.25} />
+                      )}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
       </div>
     </section>
   );
