@@ -1,9 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SunIcon, MoonIcon } from "@/components/ui/icons";
 import { DARK_THEME, LIGHT_THEME, THEME_STORAGE_KEY } from "@/lib/theme";
 
 export function ThemeToggle() {
+  const t = useTranslations("nav");
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
@@ -15,15 +17,16 @@ export function ThemeToggle() {
 
   return (
     <button
-      aria-label="Toggle theme"
+      type="button"
+      aria-label={t("toggle_theme")}
       onClick={toggle}
-      className="flex items-center justify-center w-8 h-8 rounded-sm border border-border text-fg-muted hover:text-fg hover:border-accent transition-colors duration-[--duration-base]"
+      className="site-header-theme"
     >
-      <span className="dark:hidden" aria-hidden="true">
-        <MoonIcon />
+      <span aria-hidden="true">
+        <SunIcon size={16} />
       </span>
-      <span className="hidden dark:block" aria-hidden="true">
-        <SunIcon />
+      <span aria-hidden="true">
+        <MoonIcon size={16} />
       </span>
     </button>
   );

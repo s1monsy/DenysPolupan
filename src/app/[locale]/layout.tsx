@@ -42,7 +42,7 @@ export default async function Layout({ children, params }: Props) {
         <NextIntlClientProvider locale={locale} messages={messages}>
           <RevealObserver />
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="home" className="flex-1">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

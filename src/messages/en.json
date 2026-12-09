@@ -1,5 +1,8 @@
 {
   "nav": {
+    "navigation": "Main navigation",
+    "language": "Language",
+    "toggle_theme": "Toggle theme",
     "home": "Home",
     "about": "About",
     "skills": "Skills",

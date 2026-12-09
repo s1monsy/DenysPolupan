@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/layout/header.css" layer(components);
 @import "../styles/sections/hero.css" layer(components);
 
 /* ── Design Tokens ───────────────────────────────────────── */
@@ -154,7 +155,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -164,7 +165,7 @@
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition:
       background var(--transition-slow),
       color var(--transition-slow);
@@ -272,12 +273,6 @@
   }
   .reveal-delay-4 {
     transition-delay: 0.5s;
-  }
-
-  .btn-lang {
-    padding: 5px 10px 5px 10px;
-    font-size: 13px;
-    line-height: 17px;
   }
 
   .fog-blob {
