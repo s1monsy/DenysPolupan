@@ -6,6 +6,8 @@ interface SocialLink {
   icon: string;
 }
 
+type Availability = "full_time" | "freelance" | "collaboration";
+
 export interface SiteConfig {
   name: string;
   url: string;
@@ -13,5 +15,6 @@ export interface SiteConfig {
   email: string;
   resumeUrl: string;
   locationCountry: CountryCode;
+  availability: readonly Availability[];
   socials: SocialLink[];
 }

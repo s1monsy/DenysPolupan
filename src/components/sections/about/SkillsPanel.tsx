@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { skills } from "@/data/skills";
+import { skillCategories, skills } from "@/data/skills";
+import type { SkillCategory } from "@/lib/types/skill";
 import { SwarmText } from "@/components/ui/swarm/SwarmText";
 import { Card } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-const groups = ["frontend", "backend", "tools"] as const;
-type SkillGroup = (typeof groups)[number];
-
 interface Selection {
-  group: SkillGroup;
+  group: SkillCategory;
   name?: string;
 }
 
@@ -24,7 +22,7 @@ export function SkillsPanel() {
   const preview = selected ?? visible[0]?.name ?? "";
 
   function selectGroup(next: string) {
-    const category = groups.find((group) => group === next);
+    const category = skillCategories.find((group) => group === next);
     if (category) setSelection((current) => current.group === category ? current : { group: category });
   }
 
@@ -37,7 +35,7 @@ export function SkillsPanel() {
       <h3 id="about-stack-title">{about("stack")}</h3>
       <div>
         <ToggleGroup type="single" value={group} onValueChange={selectGroup} className="about-stack-groups" aria-label={about("stack")}>
-          {groups.map((category) => (
+          {skillCategories.map((category) => (
             <ToggleGroupItem key={category} value={category}
               onPointerEnter={(event) => { if (event.pointerType !== "touch") selectGroup(category); }}>
               {t(`categories.${category}`)}

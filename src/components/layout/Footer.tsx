@@ -15,11 +15,9 @@ const icons: Record<string, JSX.Element> = {
   instagram: <InstagramIcon />,
 };
 
-const availability = ["full_time", "freelance", "collaboration"] as const;
-
 function FooterContact() {
   const t = useTranslations("contact");
-  const { email, resumeUrl, socials } = siteConfig;
+  const { availability, email, resumeUrl, socials } = siteConfig;
 
   return (
     <>

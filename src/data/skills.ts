@@ -1,4 +1,6 @@
-import type { Skill } from "@/lib/types/skill";
+import type { Skill, SkillCategory } from "@/lib/types/skill";
+
+export const skillCategories = ["frontend", "backend", "tools"] as const satisfies readonly SkillCategory[];
 
 export const skills: Skill[] = [
   { name: "HTML", category: "frontend" },

@@ -9,6 +9,7 @@ export const siteConfig: SiteConfig = {
   email: "polupan2004denis@gmail.com",
   resumeUrl: "https://xw6jpyujlwimijzi.public.blob.vercel-storage.com/denys_polupan_frontend.pdf",
   locationCountry: "UA",
+  availability: ["full_time", "freelance", "collaboration"],
   socials: [
     {
       label: "GitHub",
