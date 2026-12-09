@@ -1,6 +1,6 @@
 import type { CountryCode } from "@/lib/locations";
 
-export interface SocialLink {
+interface SocialLink {
   label: string;
   url: string;
   icon: string;
@@ -12,7 +12,6 @@ export interface SiteConfig {
   role: string;
   email: string;
   resumeUrl: string;
-  description: string;
   locationCountry: CountryCode;
   socials: SocialLink[];
 }

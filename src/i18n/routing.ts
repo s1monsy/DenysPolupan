@@ -7,5 +7,5 @@ export const routing = defineRouting({
   defaultLocale: "ua",
 });
 
-export const { Link, getPathname, redirect, usePathname, useRouter } =
+export const { Link, getPathname, usePathname } =
   createNavigation(routing);

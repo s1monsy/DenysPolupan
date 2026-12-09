@@ -1,8 +1,6 @@
-export type SkillCategory = "frontend" | "backend" | "tools" | "other";
-export type SkillLevel = "beginner" | "intermediate" | "advanced";
+type SkillCategory = "frontend" | "backend" | "tools";
 
 export interface Skill {
   name: string;
   category: SkillCategory;
-  level: SkillLevel;
 }

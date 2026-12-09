@@ -6,7 +6,6 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { Header } from "@/components/layout/header";
-import { RevealObserver } from "@/components/layout/RevealObserver";
 import { SwarmProvider } from "@/components/ui/swarm/SwarmProvider";
 import "../globals.css";
 
@@ -44,7 +43,6 @@ export default async function Layout({ children, params }: Props) {
         />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SwarmProvider>
-            <RevealObserver />
             <Header />
             {children}
           </SwarmProvider>

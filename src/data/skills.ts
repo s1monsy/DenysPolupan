@@ -1,15 +1,15 @@
 import type { Skill } from "@/lib/types/skill";
 
 export const skills: Skill[] = [
-  { name: "HTML", category: "frontend", level: "advanced" },
-  { name: "CSS", category: "frontend", level: "advanced" },
-  { name: "JavaScript", category: "frontend", level: "advanced" },
-  { name: "TypeScript", category: "frontend", level: "intermediate" },
-  { name: "React", category: "frontend", level: "intermediate" },
-  { name: "Next.js", category: "frontend", level: "intermediate" },
-  { name: "Tailwind CSS", category: "frontend", level: "intermediate" },
-  { name: "Framer Motion", category: "frontend", level: "beginner" },
-  { name: "Node.js", category: "backend", level: "beginner" },
-  { name: "Git", category: "tools", level: "intermediate" },
-  { name: "Figma", category: "tools", level: "beginner" },
+  { name: "HTML", category: "frontend" },
+  { name: "CSS", category: "frontend" },
+  { name: "JavaScript", category: "frontend" },
+  { name: "TypeScript", category: "frontend" },
+  { name: "React", category: "frontend" },
+  { name: "Next.js", category: "frontend" },
+  { name: "Tailwind CSS", category: "frontend" },
+  { name: "Framer Motion", category: "frontend" },
+  { name: "Node.js", category: "backend" },
+  { name: "Git", category: "tools" },
+  { name: "Figma", category: "tools" },
 ];

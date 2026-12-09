@@ -8,7 +8,6 @@ export const siteConfig: SiteConfig = {
   role: "Frontend Developer",
   email: "polupan2004denis@gmail.com",
   resumeUrl: "https://xw6jpyujlwimijzi.public.blob.vercel-storage.com/denys_polupan_frontend.pdf",
-  description: "Створюю сучасні веб-інтерфейси з увагою до деталей",
   locationCountry: "UA",
   socials: [
     {
