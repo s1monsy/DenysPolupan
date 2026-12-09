@@ -8,36 +8,46 @@ import { Card } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const groups = ["frontend", "backend", "tools"] as const;
+type SkillGroup = (typeof groups)[number];
+
+interface Selection {
+  group: SkillGroup;
+  name?: string;
+}
 
 export function SkillsPanel() {
   const t = useTranslations("skills");
   const about = useTranslations("about");
-  const [group, setGroup] = useState<(typeof groups)[number]>("frontend");
-  const [selected, setSelected] = useState("TypeScript");
-  const [temporary, setTemporary] = useState<{ group: typeof group; name?: string }>();
-  const activeGroup = temporary?.group ?? group;
-  const visible = skills.filter((skill) => skill.category === activeGroup);
-  const defaultSkill = activeGroup === "frontend" ? "TypeScript" : visible[0]?.name;
-  const preview = temporary?.name ?? visible.find(({ name }) => name === selected)?.name ?? defaultSkill ?? "";
+  const [selection, setSelection] = useState<Selection>({ group: "frontend" });
+  const { group, name: selected } = selection;
+  const visible = skills.filter((skill) => skill.category === group);
+  const preview = selected ?? visible[0]?.name ?? "";
+
+  function selectGroup(next: string) {
+    const category = groups.find((group) => group === next);
+    if (category) setSelection((current) => current.group === category ? current : { group: category });
+  }
+
+  function selectSkill(name: string) {
+    if (name) setSelection((current) => ({ ...current, name }));
+  }
 
   return (
     <Card id="skills" className="about-stack" role="group" aria-labelledby="about-stack-title">
       <h3 id="about-stack-title">{about("stack")}</h3>
-      <div onPointerLeave={() => setTemporary(undefined)}>
-        <ToggleGroup type="single" value={group} className="about-stack-groups" aria-label={about("stack")}>
+      <div>
+        <ToggleGroup type="single" value={group} onValueChange={selectGroup} className="about-stack-groups" aria-label={about("stack")}>
           {groups.map((category) => (
-            <ToggleGroupItem key={category} value={category} data-preview-active={activeGroup === category}
-              onPointerEnter={(event) => { if (event.pointerType !== "touch") setTemporary({ group: category }); }}
-              onClick={() => { setGroup(category); setTemporary(undefined); }}>
+            <ToggleGroupItem key={category} value={category}
+              onPointerEnter={(event) => { if (event.pointerType !== "touch") selectGroup(category); }}>
               {t(`categories.${category}`)}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <ToggleGroup type="single" value={preview} className="about-stack-options" aria-label={t(`categories.${activeGroup}`)}>
+        <ToggleGroup type="single" value={preview} onValueChange={selectSkill} className="about-stack-options" aria-label={t(`categories.${group}`)}>
           {visible.map(({ name }) => (
-            <ToggleGroupItem key={name} value={name} data-preview-active={preview === name}
-              onPointerEnter={(event) => { if (event.pointerType !== "touch") setTemporary({ group: activeGroup, name }); }}
-              onClick={() => { setGroup(activeGroup); setSelected(name); setTemporary(undefined); }}>
+            <ToggleGroupItem key={name} value={name}
+              onPointerEnter={(event) => { if (event.pointerType !== "touch") selectSkill(name); }}>
               {name}
             </ToggleGroupItem>
           ))}

@@ -23,7 +23,6 @@
 }
 
 .swarm-clock {
-  @apply left-0 translate-x-0;
   max-width: 350px;
   aspect-ratio: 350 / 122;
 }

@@ -42,8 +42,7 @@
 
 .site-footer-intro > p { max-width: 42ch; }
 
-.site-footer-availability p,
-.site-footer-clock p {
+.site-footer-availability p {
   @apply mb-2 text-sm;
   color: #c9d5ff;
 }
@@ -65,15 +64,21 @@
 }
 
 .site-footer-clock {
-  @apply border-t pt-3.5;
+  @apply grid justify-items-center gap-2 border-t pt-4;
   border-color: #6377ab;
 }
 
+.site-footer-clock p {
+  @apply text-sm font-semibold;
+  color: #c9d5ff;
+}
+
 .site-footer-clock time {
-  @apply block font-[750] tabular-nums;
+  @apply grid w-full max-w-[350px] place-items-center font-[750] tabular-nums;
+  aspect-ratio: 350 / 122;
   color: var(--footer-lime);
   font-size: clamp(2.875rem, 6.8vw, 6.2rem);
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .site-footer-details {

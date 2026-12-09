@@ -90,13 +90,13 @@
 
 .about-stack-groups button { border: 1px solid #8398cb; }
 
-.about-stack-groups button[data-preview-active="true"] {
+.about-stack-groups button[data-state="on"] {
   background: var(--about-lime);
   border-color: var(--about-lime);
   color: #222d1b;
 }
 
-.about-stack-options button[data-preview-active="true"] {
+.about-stack-options button[data-state="on"] {
   color: var(--about-lime);
   text-decoration: underline;
   text-underline-offset: 4px;
