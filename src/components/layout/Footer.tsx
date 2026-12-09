@@ -19,7 +19,7 @@ const availability = ["full_time", "freelance", "collaboration"] as const;
 
 function FooterContact() {
   const t = useTranslations("contact");
-  const { email, socials } = siteConfig;
+  const { email, resumeUrl, socials } = siteConfig;
 
   return (
     <>
@@ -50,7 +50,7 @@ function FooterContact() {
             <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{t("write_letter")}</a>
           </Button>
           <Button asChild variant="studio" size="auto" className="site-footer-resume">
-            <a href="/resume.pdf" target="_blank" rel="noreferrer">
+            <a href={resumeUrl} target="_blank" rel="noreferrer">
               {t("download_resume")} <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </Button>

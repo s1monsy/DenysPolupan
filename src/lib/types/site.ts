@@ -11,6 +11,7 @@ export interface SiteConfig {
   url: string;
   role: string;
   email: string;
+  resumeUrl: string;
   description: string;
   locationCountry: CountryCode;
   socials: SocialLink[];
