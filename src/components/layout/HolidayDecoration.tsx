@@ -40,9 +40,6 @@ export function HolidayDecoration() {
     const portrait = document.querySelector<HTMLElement>("[data-holiday-portrait]");
     const dock = document.querySelector<HTMLElement>("[data-holiday-dock]");
     if (!element || !portrait || !dock) return;
-    const hero = portrait.closest(".hero");
-    if (!hero) return;
-
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
@@ -68,12 +65,7 @@ export function HolidayDecoration() {
 
     const update = (immediate = false) => {
       frame = 0;
-      const header = dock.closest(".site-header");
-      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
-      const heroTop = hero.getBoundingClientRect().top;
-      const distance = Math.min(260, Math.max(130, hero.clientHeight * 0.36));
-      const value = Math.max(0, Math.min(1, (headerBottom - heroTop - 32) / distance));
-      const next = reduced.matches ? Number(value >= 0.5) : value;
+      const next = window.scrollY > 0 ? 1 : 0;
       progress.set(next);
       if (reduced.matches || immediate) flight.jump(next);
       draw(flight.get());
