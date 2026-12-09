@@ -6,6 +6,7 @@ export const siteConfig: SiteConfig = {
   role: "Frontend Developer",
   email: "polupan2004denis@gmail.com",
   description: "Створюю сучасні веб-інтерфейси з увагою до деталей",
+  locationCountry: "UA",
   socials: [
     {
       label: "GitHub",

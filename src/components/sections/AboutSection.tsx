@@ -5,7 +5,8 @@ import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { AboutTopics } from "./about/AboutTopics";
 import { SkillsPanel } from "./about/SkillsPanel";
-import { LocationGlobe } from "./about/LocationGlobe";
+import { LocationPanel } from "./about/LocationPanel";
+import { siteConfig } from "@/config/site.config";
 import { ExperienceDot } from "./about/ExperienceDot";
 import { div as MotionDiv } from "framer-motion/client";
 import { Card } from "@/components/ui/card";
@@ -39,11 +40,7 @@ export function AboutSection() {
             </Card>
           )}
           <SkillsPanel />
-          <Card className="about-location">
-            <h3>{t("location")}</h3>
-            <p>{t("country")}</p>
-            <LocationGlobe label={t("location")} />
-          </Card>
+          <LocationPanel country={siteConfig.locationCountry} />
         </div>
 
         <AboutTopics />

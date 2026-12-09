@@ -4,8 +4,10 @@ export const globeSize = 240;
 const radius = 104;
 const midpoint = globeSize / 2;
 const radians = Math.PI / 180;
-const homeLongitude = 30.52 * radians;
-const homeLatitude = 50.45 * radians;
+export interface GlobeLocation {
+  lat: number;
+  lon: number;
+}
 const cells: { x: number; y: number; east: number; north: number; depth: number }[] = [];
 
 for (let y = 17, row = 0; y < 224; y += 4, row++) {
@@ -17,13 +19,41 @@ for (let y = 17, row = 0; y < 224; y += 4, row++) {
   }
 }
 
-export function projectGlobe(mask: ImageData, yaw: number, pitch: number): SwarmPoint[] {
-  const longitude = homeLongitude + yaw * radians;
-  const latitude = homeLatitude + pitch * radians;
+export function globeCenter(home: GlobeLocation, visitor?: GlobeLocation): GlobeLocation {
+  if (!visitor) return home;
+
+  const homeLat = home.lat * radians;
+  const visitorLat = visitor.lat * radians;
+  const offset = (visitor.lon - home.lon) * radians;
+  const x = Math.cos(homeLat) + Math.cos(visitorLat) * Math.cos(offset);
+  const y = Math.cos(visitorLat) * Math.sin(offset);
+  const z = Math.sin(homeLat) + Math.sin(visitorLat);
+  if (Math.hypot(x, y, z) < 0.000001) return home;
+
+  return { lat: Math.atan2(z, Math.hypot(x, y)) / radians, lon: home.lon + Math.atan2(y, x) / radians };
+}
+
+export function globeMarker(center: GlobeLocation, location: GlobeLocation) {
+  const latitude = center.lat * radians;
+  const locationLat = location.lat * radians;
+  const offset = (location.lon - center.lon) * radians;
   const sin = Math.sin(latitude);
   const cos = Math.cos(latitude);
-  const points = cells.map(({ x, y, east, north, depth }) => {
-    const lat = Math.asin(north * cos + depth * sin) / radians;
+  const front = sin * Math.sin(locationLat) + cos * Math.cos(locationLat) * Math.cos(offset);
+  if (front <= 0) return null;
+
+  const east = Math.cos(locationLat) * Math.sin(offset);
+  const north = cos * Math.sin(locationLat) - sin * Math.cos(locationLat) * Math.cos(offset);
+  return { x: midpoint + radius * east, y: midpoint - radius * north };
+}
+
+export function projectGlobe(mask: ImageData, center: GlobeLocation): SwarmPoint[] {
+  const longitude = center.lon * radians;
+  const latitude = center.lat * radians;
+  const sin = Math.sin(latitude);
+  const cos = Math.cos(latitude);
+  return cells.map(({ x, y, east, north, depth }) => {
+    const lat = Math.asin(Math.max(-1, Math.min(1, north * cos + depth * sin))) / radians;
     const lon = (longitude + Math.atan2(east, depth * cos - north * sin)) / radians;
     const column = Math.floor((((lon + 180) % 360 + 360) % 360) / 360 * mask.width);
     const row = Math.min(mask.height - 1, Math.floor((90 - lat) / 180 * mask.height));
@@ -35,13 +65,4 @@ export function projectGlobe(mask: ImageData, yaw: number, pitch: number): Swarm
       color: land ? `rgba(188,205,255,${0.35 + depth * 0.6})` : `rgba(117,148,232,${0.22 + depth * 0.26})`,
     };
   });
-
-  const offset = homeLongitude - longitude;
-  const east = Math.cos(homeLatitude) * Math.sin(offset);
-  const north = cos * Math.sin(homeLatitude) - sin * Math.cos(homeLatitude) * Math.cos(offset);
-  const visible = sin * Math.sin(homeLatitude) + cos * Math.cos(homeLatitude) * Math.cos(offset);
-  if (visible > 0) {
-    points.push({ x: midpoint + radius * east, y: midpoint - radius * north, radius: 4.5, color: "#d9ee7e" });
-  }
-  return points;
 }

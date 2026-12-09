@@ -1,3 +1,5 @@
+import type { CountryCode } from "@/lib/locations";
+
 export interface SocialLink {
   label: string;
   url: string;
@@ -10,5 +12,6 @@ export interface SiteConfig {
   role: string;
   email: string;
   description: string;
+  locationCountry: CountryCode;
   socials: SocialLink[];
 }

@@ -23,7 +23,12 @@
     "project_link": "Read about this project",
     "stack": "Stack",
     "location": "Location",
-    "country": "Ukraine",
+    "working_from": "{code, select, PH {I work from the Philippines{offset}} other {I work from {country}{offset}}}",
+    "location_workday": "My workday overlaps with business hours in Europe and with the US until around midday local time.",
+    "visitor_location": "{code, select, PH {Your likely location is the Philippines} other {Your likely location is {country}}}",
+    "same_location": "{code, select, UA {It looks like you’re in Ukraine too} PH {It looks like you’re in the Philippines too} other {It looks like we’re both in {country}}}",
+    "time_zone_source": "Based on your browser time zone",
+    "globe_controls": "Globe. Drag or use the arrow keys to rotate.",
     "experience": "Experience",
     "topics": {
       "tools": "Tools and learning",

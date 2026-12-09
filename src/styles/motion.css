@@ -33,12 +33,12 @@
   aspect-ratio: 1;
 }
 
-.about-globe:has([data-swarm-ready]) {
+.about-globe[data-rotatable="true"] {
   cursor: grab;
   touch-action: pan-y;
 }
 
-.about-globe:active:has([data-swarm-ready]) { cursor: grabbing; }
+.about-globe[data-rotatable="true"]:active { cursor: grabbing; }
 .about-globe img { @apply pointer-events-none select-none; }
 .swarm-globe { @apply inset-0; }
 

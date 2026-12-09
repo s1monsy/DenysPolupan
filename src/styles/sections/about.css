@@ -113,6 +113,19 @@
 .about-location { @apply grid content-start gap-2; }
 .about-location p { color: #c9d5ff; }
 .about-location img { @apply mx-auto h-auto w-full max-w-[235px]; }
+.about-location-workday { @apply mb-1 text-sm; }
+.about-location-workday strong { color: #f0f3ff; }
+.about-location-info { @apply grid gap-1 border-t pt-2 text-sm; border-color: #48609e; }
+.about-location-info p { @apply text-xs; }
+.about-location-label { @apply flex items-start gap-2 font-semibold; }
+.location-flag { @apply block shrink-0 overflow-hidden rounded-xs; }
+.about-location-workday .location-flag { @apply me-1.5 inline-block; }
+.about-location-label .location-flag { @apply mt-1; }
+.about-globe-static { @apply block h-full w-full; }
+.about-globe-markers { @apply pointer-events-none absolute inset-0 z-[3] h-full w-full; }
+.about-globe-markers circle { fill: #21336d; stroke: #d9ee7e; stroke-width: 1.25; }
+.about-globe-markers [data-location="visitor"] circle { stroke: #b8c9ff; }
+.about-globe:focus-visible { outline: 2px solid #d9ee7e; outline-offset: 3px; }
 
 .about-topics {
   @apply mt-3.5 overflow-clip rounded-lg border;
@@ -250,6 +263,12 @@
   .about-process ol,
   .about-timeline-card { grid-template-columns: minmax(0, 1fr); }
   .about-location { grid-template-columns: minmax(0, 1fr) 112px; align-items: center; }
+  .about-location-info { grid-column: 1 / -1; }
   .about-globe { grid-area: 1 / 2 / span 2; }
   .about-timeline-visual { width: min(100%, 240px); }
+}
+
+@media (width < 480px) {
+  .about-location { grid-template-columns: minmax(0, 1fr); }
+  .about-globe { grid-area: auto; }
 }
