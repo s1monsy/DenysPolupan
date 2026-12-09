@@ -175,6 +175,7 @@
 
 .about-process li:nth-child(2) { background: var(--about-hover); }
 .about-process li:nth-child(3) { background: var(--about-lime); color: #222d1b; }
+
 .about-process-marker { @apply mb-3 flex items-center justify-between text-2xl font-extrabold; }
 .about-process h4,
 .about-timeline h4 { @apply mb-2 text-xl font-bold; }
@@ -229,9 +230,6 @@
   from { transform: translateY(4px); opacity: 0.45; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-process-marker { opacity: 1 !important; transform: none !important; }
-}
 
 .about-timeline-card {
   @apply grid gap-5 rounded-lg border p-5;

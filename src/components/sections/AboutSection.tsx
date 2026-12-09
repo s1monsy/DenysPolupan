@@ -8,7 +8,6 @@ import { SkillsPanel } from "./about/SkillsPanel";
 import { LocationPanel } from "./about/LocationPanel";
 import { siteConfig } from "@/config/site.config";
 import { ExperienceDot } from "./about/ExperienceDot";
-import { div as MotionDiv } from "framer-motion/client";
 import { Card } from "@/components/ui/card";
 
 const process = [
@@ -50,12 +49,10 @@ export function AboutSection() {
           <ol>
             {process.map(({ key, Icon }, index) => (
               <li key={key}>
-                <MotionDiv className="about-process-marker" aria-hidden="true"
-                  initial={{ opacity: 0.65, x: -8 }} whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.35 }} transition={{ duration: 0.48, delay: index * 0.105 }}>
+                <div className="about-process-marker" aria-hidden="true">
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <Icon size={21} />
-                </MotionDiv>
+                </div>
                 <h4>{t(`process.${key}.title`)}</h4>
                 <p>{t(`process.${key}.description`)}</p>
               </li>

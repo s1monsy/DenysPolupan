@@ -74,23 +74,33 @@ export function startSharedSwarm(canvas: HTMLCanvasElement, regions: SwarmRegion
 
   function release(particle: Particle) {
     particle.region = null;
+    particle.target = undefined;
     particle.angle = Math.atan2(particle.vy, particle.vx) + (random() - .5);
+  }
+
+  function recycle(particle: Particle) {
+    release(particle);
+    particle.x = random() * width;
+    particle.y = random() * height;
+    particle.vx = 0;
+    particle.vy = 0;
+    particle.alpha = 0;
   }
 
   function updateRegions() {
     for (const particle of pool) {
-      if (particle.region && regions.get(particle.region.anchor) !== particle.region) release(particle);
+      if (particle.region && regions.get(particle.region.anchor) !== particle.region) recycle(particle);
     }
     for (const [anchor, region] of regions) {
       const rect = anchor.getBoundingClientRect();
       const visible = rect.width > 0 && rect.bottom > 0 && rect.top < height;
-      if (!visible || region.particles.length > region.points.length) {
-        const remaining = visible ? region.points.length : 0;
-        region.particles.splice(remaining).forEach(release);
-      }
       if (!visible) {
+        region.particles.splice(0).forEach(recycle);
         region.rect = null;
         continue;
+      }
+      if (region.particles.length > region.points.length) {
+        region.particles.splice(region.points.length).forEach(release);
       }
       if (region.rect) {
         const dx = rect.left - region.rect.left;
