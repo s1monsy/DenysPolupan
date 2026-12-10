@@ -29,6 +29,8 @@
     "time_zone_source": "Based on your browser time zone",
     "globe_controls": "Globe. Drag or use the arrow keys to rotate.",
     "experience": "Experience",
+    "commercial_experience": "Commercial experience",
+    "commercial_experience_duration": "{years, plural, one {# year} other {# years}}",
     "topics": {
       "tools": "Tools and learning",
       "details": "Curiosity about the details",
@@ -46,6 +48,8 @@
     "p4": "I value open, honest communication and can easily adapt to different time zones or working styles. Whether I'm collaborating with a team or working directly with a client, my focus is always on alignment, clarity, and delivering real impact — not just ticking boxes."
   },
   "skills": {
+    "show_more": "Show {count} more",
+    "show_less": "Show less",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -79,6 +83,7 @@
   "contact": {
     "availability": "Open to",
     "full_time": "Full-time work",
+    "part_time": "Part-time work",
     "freelance": "Freelance",
     "collaboration": "Collaboration",
     "kyiv_time": "Kyiv time",
@@ -86,7 +91,7 @@
     "back_to_top": "Back to top",
     "copy_error": "Could not copy the email address",
     "title": "Let's talk",
-    "description": "Open to freelance, full-time roles, and interesting collaborations.",
+    "description": "Open to full-time and part-time roles, freelance work, and collaborations.",
     "download_resume": "View my resume",
     "write_letter": "Write a letter",
     "copy_email": "Copy email",

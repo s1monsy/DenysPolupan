@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness, Check, GraduationCap, ScanLine, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { experience } from "@/data/experience";
+import { commercialExperienceYears, experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { AboutTopics } from "./about/AboutTopics";
 import { SkillsPanel } from "./about/SkillsPanel";
@@ -27,7 +27,15 @@ export function AboutSection() {
       <div className="about-inner">
         <h2 id="about-title">{t("title")}</h2>
         <div className="about-grid">
-          <Card className="about-intro"><p>{t("p1")}</p></Card>
+          <Card className="about-intro">
+            <div>
+              <p>{t("p1")}</p>
+              <div className="about-experience-summary">
+                <strong>{t("commercial_experience_duration", { years: commercialExperienceYears })}</strong>
+                <span>{t("commercial_experience")}</span>
+              </div>
+            </div>
+          </Card>
           {project && current && (
             <Card asChild className="about-current">
               <article>

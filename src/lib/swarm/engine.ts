@@ -103,11 +103,12 @@ export function startSharedSwarm(canvas: HTMLCanvasElement, regions: SwarmRegion
         region.particles.splice(region.points.length).forEach(release);
       }
       if (region.rect) {
-        const dx = rect.left - region.rect.left;
-        const dy = rect.top - region.rect.top;
+        const previous = region.rect;
+        const scaleX = region.kind === "clock" ? rect.width / previous.width : 1;
+        const scaleY = region.kind === "clock" && previous.height ? rect.height / previous.height : 1;
         for (const particle of region.particles) {
-          particle.x += dx;
-          particle.y += dy;
+          particle.x = rect.left + (particle.x - previous.left) * scaleX;
+          particle.y = rect.top + (particle.y - previous.top) * scaleY;
         }
       }
       region.rect = rect;
@@ -120,6 +121,14 @@ export function startSharedSwarm(canvas: HTMLCanvasElement, regions: SwarmRegion
           .slice(0, region.points.length - region.particles.length);
         available.sort((a, b) => a.x - b.x);
         for (const particle of available) {
+          if (region.kind === "clock") {
+            const point = region.points[region.particles.length];
+            particle.x = rect.left + point.x * rect.width / region.width;
+            particle.y = rect.top + point.y * rect.height / region.height;
+            particle.vx = 0;
+            particle.vy = 0;
+            particle.alpha = 1;
+          }
           particle.region = region;
           region.particles.push(particle);
         }

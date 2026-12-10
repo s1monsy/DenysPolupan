@@ -6,7 +6,7 @@ interface SocialLink {
   icon: string;
 }
 
-type Availability = "full_time" | "freelance" | "collaboration";
+type Availability = "full_time" | "part_time" | "freelance" | "collaboration";
 
 export interface SiteConfig {
   name: string;
