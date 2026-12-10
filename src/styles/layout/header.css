@@ -79,7 +79,9 @@
   .site-header-mark circle:nth-child(3n + 1) { --dot-x: 2px; --dot-y: -3px; animation-delay: -0.2s; }
   .site-header-mark circle:nth-child(3n + 2) { --dot-x: -3px; --dot-y: 2px; animation-delay: -0.5s; }
   .site-header-mark circle:nth-child(3n) { --dot-x: 1px; --dot-y: 3px; animation-delay: -0.7s; }
-  .site-header-theme-thumb { transition: translate 180ms ease-out; }
+  .site-header-theme[data-animate] .site-header-theme-thumb {
+    transition: translate 180ms ease-out;
+  }
 }
 
 @keyframes monogram-drift {

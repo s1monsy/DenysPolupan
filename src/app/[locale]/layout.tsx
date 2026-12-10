@@ -1,11 +1,10 @@
 import { Onest } from "next/font/google";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { Header } from "@/components/layout/header";
+import { ThemeInitializer } from "@/components/layout/ThemeInitializer";
 import { SwarmProvider } from "@/components/ui/swarm/SwarmProvider";
 import "../globals.css";
 
@@ -36,11 +35,7 @@ export default async function Layout({ children, params }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${onest.variable} flex flex-col min-h-screen`}>
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
-        />
+        <ThemeInitializer />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SwarmProvider>
             <Header />
