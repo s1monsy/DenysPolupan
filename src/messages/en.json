@@ -48,8 +48,6 @@
     "p4": "I value open, honest communication and can easily adapt to different time zones or working styles. Whether I'm collaborating with a team or working directly with a client, my focus is always on alignment, clarity, and delivering real impact — not just ticking boxes."
   },
   "skills": {
-    "show_more": "Show {count} more",
-    "show_less": "Show less",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",

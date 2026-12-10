@@ -95,7 +95,6 @@
 .about-stack-groups,
 .about-stack-options { @apply mt-3 flex flex-wrap gap-1.5; }
 
-.about-stack-options[data-collapsed="true"] { @apply h-10; }
 .about-stack-options button { @apply h-10 whitespace-nowrap; }
 
 .about-stack button {
@@ -117,13 +116,6 @@
   text-underline-offset: 4px;
 }
 
-.about-stack .about-stack-more {
-  @apply mt-2 rounded-full border;
-  border-color: #8398cb;
-}
-
-.about-stack .about-stack-more:hover { background: #314778; }
-
 .about-stack-preview {
   @apply grid place-items-center text-center font-extrabold;
   min-height: clamp(135px, 22vw, 240px);
@@ -141,19 +133,11 @@
 .about-stack-preview[data-icon="typescript"] { color: #89b9ff; }
 .about-stack-preview[data-icon="react"] { color: #75e3ff; }
 .about-stack-preview[data-icon="nextdotjs"] { color: #f4f7ff; }
-.about-stack-preview[data-icon="redux"] { color: #b6a5ff; }
-.about-stack-preview[data-icon="reactquery"] { color: #ff878b; }
 .about-stack-preview[data-icon="tailwindcss"] { color: #5cd8d6; }
-.about-stack-preview[data-icon="shadcnui"] { color: #f3e4d8; }
-.about-stack-preview[data-icon="motion"] { color: #ffe378; }
-.about-stack-preview[data-icon="styledcomponents"] { color: #f2a4d8; }
-.about-stack-preview[data-icon="sass"] { color: #ff9ec4; }
-.about-stack-preview[data-icon="bem"] { color: #d0e1ff; }
 .about-stack-preview[data-icon="nodedotjs"] { color: #a6e58e; }
 .about-stack-preview[data-icon="nestjs"] { color: #ff799a; }
 .about-stack-preview[data-icon="express"] { color: #cdd4e5; }
 .about-stack-preview[data-icon="python"] { color: #a0caff; }
-.about-stack-preview[data-icon="zod"] { color: #8da7ff; }
 .about-stack-preview[data-icon="supabase"] { color: #65e6af; }
 .about-stack-preview[data-icon="mysql"] { color: #ffcd8c; }
 .about-stack-preview[data-icon="mongodb"] { color: #8cebb4; }

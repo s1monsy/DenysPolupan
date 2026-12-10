@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { skillCategories, skills } from "@/data/skills";
 import type { SkillCategory } from "@/lib/types/skill";
@@ -8,7 +8,6 @@ import { skillIconSprite } from "@/lib/swarm/skill-icon";
 import { SwarmText } from "@/components/ui/swarm/SwarmText";
 import { Card } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SkillOptions } from "./SkillOptions";
 
 interface Selection {
   group: SkillCategory;
@@ -20,7 +19,7 @@ export function SkillsPanel() {
   const about = useTranslations("about");
   const [selection, setSelection] = useState<Selection>({ group: "frontend" });
   const { group, name: selected } = selection;
-  const visible = useMemo(() => skills.filter((skill) => skill.category === group), [group]);
+  const visible = skills.filter((skill) => skill.category === group);
   const activeSkill = visible.find(({ name }) => name === selected) ?? visible[0];
   const preview = activeSkill?.name ?? "";
 
@@ -45,7 +44,14 @@ export function SkillsPanel() {
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <SkillOptions key={group} label={t(`categories.${group}`)} options={visible} selected={preview} onSelect={selectSkill} />
+        <ToggleGroup key={group} type="single" value={preview} onValueChange={selectSkill} className="about-stack-options" aria-label={t(`categories.${group}`)}>
+          {visible.map(({ name }) => (
+            <ToggleGroupItem key={name} value={name}
+              onPointerEnter={(event) => { if (event.pointerType !== "touch") selectSkill(name); }}>
+              {name}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </div>
       <div className="about-stack-preview" data-icon={activeSkill?.previewIcon} aria-live="polite">
         <span className="swarm-fallback about-stack-label">
