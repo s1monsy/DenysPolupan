@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
   url: "https://denys-polupan.vercel.app",
   role: "Fullstack Developer",
   email: "polupan2004denis@gmail.com",
-  resumeUrl: "https://xw6jpyujlwimijzi.public.blob.vercel-storage.com/denys_polupan_frontend.pdf",
+  resumeUrl: "https://xw6jpyujlwimijzi.public.blob.vercel-storage.com/denys_polupan_fullstack.pdf",
   locationCountry: "UA",
   availability: ["full_time", "part_time", "freelance", "collaboration"],
   socials: [
